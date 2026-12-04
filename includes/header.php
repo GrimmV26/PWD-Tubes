@@ -1,21 +1,14 @@
 <?php
-/**
- * Pembuka halaman (<head>, navigasi). Variabel yang bisa diset sebelum require:
- *   $judul    judul halaman
- *   $layout   'app' (bernavigasi) | 'auth' (login/register) | 'game' (layar penuh)
- *   $halaman  penanda menu aktif: beranda | savedata | afeksi | konfigurasi
- *   $head_js  daftar file JS tambahan, mis. ['assets/js/sakuga/slider.js']
- */
 $layout  = $layout ?? 'app';
 $halaman = $halaman ?? '';
 $head_js = $head_js ?? [];
+$wrap_class = $wrap_class ?? '';
 $user    = $user ?? current_user();
 $cfg     = $user ? config_aktif((int)$user['id']) : null;
-$tema    = ($cfg && isset(TEMA_LIST[$cfg['tema']])) ? $cfg['tema'] : 'malam';
+$tema    = ($cfg && isset(TEMA_LIST[$cfg['tema']])) ? $cfg['tema'] : 'fajar';
 $salju   = $cfg ? (int)$cfg['salju'] : 1;
 $judulTab = !empty($judul) ? $judul . ' · ' . APP_NAME : APP_NAME;
 
-// success -> toast sakuga, sisanya -> kotak pesan di atas halaman
 $__alerts = [];
 $__toasts = [];
 foreach (flash_pull() as $f) {
@@ -51,22 +44,29 @@ foreach (flash_pull() as $f) {
     </a>
     <nav class="nav" aria-label="Menu utama">
         <?php
-        $items = ['beranda' => ['index.php', 'Beranda'], 'savedata' => ['savedata.php', 'Savedata'],
-                  'afeksi' => ['afeksi.php', 'Afeksi'], 'konfigurasi' => ['konfigurasi.php', 'Konfigurasi']];
+        $items = [
+            'beranda'     => ['index.php', 'Beranda'],
+            'savedata'    => ['crud/savedata.php', 'Savedata'],
+            'afeksi'      => ['crud/afeksi.php', 'Afeksi'],
+            'konfigurasi' => ['crud/konfigurasi.php', 'Konfigurasi'],
+        ];
         foreach ($items as $key => $it): ?>
             <a href="<?= e(url($it[0])) ?>"<?= $halaman === $key ? ' class="on" aria-current="page"' : '' ?>><?= e($it[1]) ?></a>
         <?php endforeach; ?>
     </nav>
-    <form class="who" method="post" action="<?= e(url('logout.php')) ?>">
-        <?= csrf_field() ?>
+    <div class="who">
+        <button type="button" class="who-edit" id="btn-nama" title="Ganti nama protagonis">Ganti nama</button>
         <span><?= e($user['nama_tampilan']) ?></span>
-        <button type="submit" class="linklike">Keluar</button>
-    </form>
+        <form method="post" action="<?= e(url('auth/logout.php')) ?>">
+            <?= csrf_field() ?>
+            <button type="submit" class="linklike">Keluar</button>
+        </form>
+    </div>
 </header>
 <?php endif; ?>
 
 <?php if ($layout !== 'game'): ?>
-<main class="wrap<?= $layout === 'auth' ? ' wrap-auth' : '' ?>">
+<main class="wrap<?= $layout === 'auth' ? ' wrap-auth' : '' ?><?= $wrap_class !== '' ? ' ' . e($wrap_class) : '' ?>">
 <?php foreach ($__alerts as $a): ?>
     <div class="alert alert-<?= e($a['type']) ?>" role="alert"><?= e($a['msg']) ?></div>
 <?php endforeach; ?>

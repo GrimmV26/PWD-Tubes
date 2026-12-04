@@ -1,0 +1,242 @@
+==============================================================================
+PANDUAN MENULIS CERITA  -  data/story.json
+==============================================================================
+
+Seluruh cerita ada di satu file: data/story.json. Tidak perlu menyentuh kode PHP/JS.
+Setelah mengedit, buka cek-cerita.php di browser (harus login) untuk memeriksa kesalahan,
+lalu mainkan. Panduan sprite, CG, splash, dan BGM juga ada di README.txt di folder
+assets/img/sprite, assets/img/cg, assets/img/splash, dan assets/audio/bgm.
+
+
+ATURAN PENULISAN
+------------------------------------------------------------------------------
+- Format JSON biasa: kunci dan teks pakai tanda kutip ganda "...", antar-item dipisah koma.
+- Boleh memakai komentar  // catatan  dan  /* catatan */, dan koma di akhir daftar ([1, 2, 3,]).
+- Kunci yang diawali garis bawah ("_catatan", "_draf_bab4") diabaikan game. Berguna untuk
+  menyimpan draf adegan yang belum dipakai.
+- Tanda kutip di dalam teks ditulis \"  dan baris baru di dalam teks ditulis \n
+- Kalau ada salah ketik (kurang koma, kurung tidak berpasangan), halaman game menampilkan
+  baris yang salah. Kadang kesalahannya ada di baris sebelum yang ditunjuk.
+
+
+KERANGKA FILE
+------------------------------------------------------------------------------
+{
+  "judul": "Yuki no Oto",
+  "mulai": "prolog",
+  "karakter": { ... },
+  "daftar_bab": { ... },
+  "adegan": { ... }
+}
+
+  judul        judul cerita (opsional)
+  mulai        id adegan pertama (kalau dikosongkan, adegan paling atas)
+  karakter     tokoh-tokoh (lihat di bawah)
+  daftar_bab   pilihan bab di halaman Savedata. OPSIONAL: kalau dihapus, dibuat otomatis dari
+               semua adegan yang punya "bab". Kalau mau urutan/nama khusus:
+               "daftar_bab": { "Prolog": "prolog", "Bab 1": "bab1" }
+  adegan       kumpulan adegan
+
+
+KARAKTER
+------------------------------------------------------------------------------
+"karakter": {
+  "a": {
+    "nama": "Yuki", "inisial": "Y", "warna": "#e58aa8", "posisi": "kiri",
+    "deskripsi": "Teman masa kecil yang pendiam."
+  }
+}
+
+  "a"        id karakter (singkat, tanpa spasi). Id ini dipakai di siapa, tampil, afeksi,
+             dan nama file sprite (a_senang.png).
+  nama       nama yang tampil di kotak dialog dan halaman Afeksi
+  inisial    huruf di lingkaran halaman Afeksi
+  warna      warna aksen karakter (kode hex)
+  posisi     kiri | tengah | kanan  (letak sprite di layar)
+  deskripsi  keterangan singkat di halaman Afeksi
+
+
+ADEGAN
+------------------------------------------------------------------------------
+"bab1": {
+  "bab": "Bab 1 · Ruang Musik",
+  "lanjut": "bab2",
+  "baris": [ ... ]
+}
+
+Adegan = potongan cerita dengan id sendiri ("bab1").
+  bab      (opsional) menampilkan kartu judul bab saat adegan dimulai. Bentuk lengkapnya di
+           bagian SPLASH SCREEN BAB.
+  lanjut   adegan yang dimainkan sesudah baris terakhir.
+  baris    isi adegan, daftar baris cerita.
+
+Kalau "lanjut" tidak ada dan baris terakhir bukan akhir/ke/pilihan/cek_afeksi, layar "Tamat" muncul.
+
+
+MENULIS BARIS DENGAN CEPAT (BENTUK SINGKAT)
+------------------------------------------------------------------------------
+  "Salju turun pelan."          narasi (tanpa pembicara)
+  "a: Halo, {nama}!"            dialog karakter a; {nama} diganti nama pemain
+  "a(senang): Halo!"            dialog a + ekspresi senang (sosok a otomatis tampil)
+
+Bentuk singkat hanya mengenali id yang sudah ada di "karakter", jadi narasi seperti
+"Catatan: besok hujan" tetap aman. Spasi setelah titik dua boleh ada, boleh tidak.
+
+
+BENTUK OBJEK (BANYAK HAL DALAM SATU BARIS)
+------------------------------------------------------------------------------
+{ "bg": "ruang-musik", "bgm": "piano", "tampil": { "a": "senang" }, "siapa": "a", "teks": "Halo!" }
+
+  teks         isi kalimat
+  siapa        id karakter yang bicara (tanpa siapa = narasi)
+  ekspresi     biasa | senang | sedih | kaget | malu  (untuk yang bicara)
+  tampil       {"a": "sedih", "b": null}  tampilkan/ganti ekspresi; null = sembunyikan
+  bg           LATAR (di belakang sprite): nama file di assets/img/cg/ tanpa ekstensi
+  cg           CG KEJADIAN (di atas sprite): nama file di assets/img/cg/ ; null = tutup
+  bgm          musik: nama file di assets/audio/bgm/ tanpa ekstensi ; "stop" = hentikan
+  afeksi       {"a": 5, "b": -2}  tambah/kurangi kedekatan
+  flag         {"minta_lagu": true}  catat kejadian untuk percabangan
+  pilihan      daftar pilihan (lihat di bawah)
+  ke           lompat ke adegan lain
+  cek_afeksi   lompat ke karakter dengan afeksi tertinggi
+  akhir        tamat dengan nama ending ini
+
+
+PILIHAN
+------------------------------------------------------------------------------
+{ "pilihan": [
+  { "teks": "Janji akan merahasiakannya.",  "afeksi": { "b": 8 }, "ke": "bab1_x" },
+  { "teks": "Minta dimainkan satu lagu.",   "afeksi": { "b": 4, "c": 2 }, "flag": { "minta_lagu": true }, "ke": "bab1_x" },
+  { "teks": "Pergi tanpa berkata apa-apa.", "ke": "bab1_y" }
+] }
+
+Tiap pilihan: teks (wajib), afeksi, flag, dan ke (adegan tujuan). Tanpa "ke", cerita lanjut ke
+baris berikutnya. Pilihan boleh ditaruh di adegan mana saja, termasuk prolog (lihat prolog,
+prolog_x, prolog_y, prolog_z di story.json).
+
+
+MENENTUKAN ENDING
+------------------------------------------------------------------------------
+{ "cek_afeksi": { "a": "akhir_a", "b": "akhir_b", "default": "akhir_netral" } }
+
+Karakter dengan afeksi tertinggi (dan lebih dari 0) menang. Kalau semua masih 0, dipakai "default".
+Adegan ending diakhiri baris  { "akhir": "Nama Ending" }.
+
+Bad ending yang dipicu pilihan: arahkan "ke" ke adegan ending buruk, mis.
+{ "teks": "Mengabaikannya", "ke": "akhir_buruk" }
+
+
+SPRITE
+------------------------------------------------------------------------------
+Dipanggil lewat siapa + ekspresi, tampil, atau "a(senang): teks". File gambar ditaruh di
+assets/img/sprite/:
+
+  a_biasa.png  a_senang.png  a_sedih.png  a_kaget.png  a_malu.png  b_biasa.png ...
+  a.png        (satu gambar untuk semua ekspresi karakter a)
+
+Ekspresi tanpa file tidak ditampilkan. Detailnya ada di assets/img/sprite/README.txt.
+
+
+CG DAN LATAR
+------------------------------------------------------------------------------
+Folder assets/img/cg/, rasio 16:9. Satu folder dipakai untuk dua kunci:
+
+  { "bg": "ruang-musik", "teks": "Latar berganti." }
+  { "cg": "cg-pelukan",  "teks": "CG kejadian muncul menutupi layar." }
+  { "cg": null,          "teks": "CG ditutup." }
+
+assets/img/cg/cg-pelukan.jpg otomatis terbaca sebagai "cg-pelukan". CG ikut tersimpan di
+savedata. Detailnya ada di assets/img/cg/README.txt.
+
+
+BGM
+------------------------------------------------------------------------------
+Folder assets/audio/bgm/ (.mp3, .ogg, .wav, .m4a):
+
+  { "bgm": "salju-turun", "teks": "Musik mulai." }
+  { "bgm": "stop",        "teks": "Musik berhenti." }
+
+Lagu yang sama tidak diputar ulang kalau sudah berjalan. Pindah lagu memakai crossfade.
+Detailnya ada di assets/audio/bgm/README.txt.
+
+
+SPLASH SCREEN BAB
+------------------------------------------------------------------------------
+Kartu judul yang tampil saat adegan dimulai. Cara paling singkat:
+
+  "bab1": { "bab": "Bab 1 · Ruang Musik", "baris": [ ... ] }
+
+Versi lengkap dengan gambar splash dan musik:
+
+  "bab1": {
+    "bab": {
+      "judul":  "Bab 1 · Ruang Musik",
+      "label":  "Chapter 1",
+      "splash": "bab1",
+      "bgm":    "salju-turun",
+      "durasi": 3500
+    },
+    "baris": [ ... ]
+  }
+
+  judul    judul bab (juga muncul di HUD dan halaman Savedata)
+  label    tulisan kecil di atas judul (bawaan "Bab")
+  splash   nama file di assets/img/splash/ tanpa ekstensi (bab1.jpg -> "bab1")
+  bgm      musik yang mulai bersama kartu bab
+  durasi   lama tampil, milidetik (bawaan 2500, batas 800 sampai 10000)
+  teks     isi false kalau judul sudah ada di dalam gambar splash
+
+Tanpa "splash" (atau file-nya tidak ada) yang tampil kartu judul polos berlatar gelap.
+Detailnya ada di assets/img/splash/README.txt.
+
+
+CONTOH SATU ADEGAN UTUH
+------------------------------------------------------------------------------
+"bab4": {
+  "bab": { "judul": "Bab 4 · Malam Festival", "label": "Chapter 4", "splash": "bab4", "bgm": "festival" },
+  "lanjut": "bab5",
+  "baris": [
+    { "bg": "atap-salju", "tampil": { "a": "biasa" }, "teks": "Lampu kota berkilau di bawah." },
+    "a: Kamu datang juga, {nama}.",
+    "a(malu): ...Terima kasih.",
+    { "cg": "cg-atap", "afeksi": { "a": 6 }, "teks": "Tangannya menggenggam ujung jaketmu." },
+    { "cg": null, "pilihan": [
+      { "teks": "Balas menggenggam.", "afeksi": { "a": 5 }, "ke": "bab5" },
+      { "teks": "Lepaskan pelan-pelan.", "afeksi": { "a": -3 }, "ke": "bab5" }
+    ] }
+  ]
+}
+
+Contoh fitur lain, bisa disalin ke adegan sungguhan:
+
+{ "bg": "atap-salju", "bgm": "salju-turun", "teks": "Ganti latar + putar musik pada baris yang sama." }
+{ "cg": "cg-pelukan", "teks": "CG kejadian tampil di atas sprite." }
+{ "cg": null, "bgm": "stop", "teks": "CG ditutup, musik dihentikan." }
+{ "tampil": { "a": "sedih", "b": "biasa" }, "teks": "Dua karakter sekaligus." }
+"a(kaget): Dialog singkat dengan ekspresi."
+{ "siapa": "b", "ekspresi": "malu", "teks": "Dialog bentuk objek.", "afeksi": { "b": 2 }, "flag": { "contoh": true } }
+
+
+KESALAHAN YANG SERING TERJADI
+------------------------------------------------------------------------------
+Halaman "Cerita belum bisa dibaca"
+    Kurang koma antar-baris, kutip " di dalam teks tidak ditulis \", atau kurung tidak
+    berpasangan. Lihat nomor baris yang ditampilkan.
+
+Teks "a: Halo" tampil apa adanya
+    "a" belum didaftarkan di "karakter".
+
+Layar kosong saat bg/cg
+    Nama file salah ketik atau belum ditaruh di assets/img/cg/.
+
+Karakter tidak muncul
+    File sprite (mis. a_senang.png) belum ada di assets/img/sprite/, atau nama ekspresi salah.
+
+Musik tidak bunyi
+    File belum ada di assets/audio/bgm/, atau pemain belum melakukan klik pertama (browser
+    memblokir suara sebelum ada interaksi).
+
+Game berhenti dengan pesan "adegan ... tidak ditemukan"
+    Id di "ke" atau "lanjut" salah ketik.
+
+cek-cerita.php menemukan hampir semua hal di atas sebelum ceritanya dimainkan.

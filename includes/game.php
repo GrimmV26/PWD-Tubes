@@ -1,7 +1,4 @@
 <?php
-/**
- * Fungsi data permainan: cerita, afeksi, konfigurasi. Dipakai halaman CRUD dan API.
- */
 
 const TEMA_LIST = [
     'malam' => 'Malam Salju',
@@ -9,13 +6,11 @@ const TEMA_LIST = [
     'fajar' => 'Fajar Putih',
 ];
 
-/* ---------- Cerita (dibaca dari data/story.php) ---------- */
-
 function story(): array
 {
     static $s = null;
     if ($s === null) {
-        $s = require __DIR__ . '/../data/story.php';
+        $s = cerita_muat();
     }
     return $s;
 }
@@ -25,16 +20,12 @@ function story_karakter(): array
     return story()['karakter'];
 }
 
-/** Judul bab dari id adegan (kalau adegan tidak punya judul bab, pakai id-nya). */
 function story_judul_adegan(string $id): string
 {
     $a = story()['adegan'][$id] ?? null;
     return $a ? ($a['bab'] ?? $id) : $id;
 }
 
-/* ---------- Afeksi ---------- */
-
-/** Peta karakter => nilai (karakter tanpa data dianggap 0). */
 function afeksi_map(int $uid): array
 {
     $map = [];
@@ -49,7 +40,6 @@ function afeksi_map(int $uid): array
     return $map;
 }
 
-/** Simpan peta karakter => nilai ke tabel afeksi (update kalau sudah ada, kalau belum insert). */
 function afeksi_simpan_map(int $uid, array $map): void
 {
     $chars = story_karakter();
@@ -73,7 +63,6 @@ function afeksi_reset(int $uid): void
     afeksi_simpan_map($uid, $zero);
 }
 
-/** Deretan chip kecil "nama + nilai" untuk peta afeksi (dipakai di kartu savedata dan beranda). */
 function afeksi_chips(array $map): string
 {
     $html = '<div class="chips">';
@@ -84,17 +73,14 @@ function afeksi_chips(array $map): string
     return $html . '</div>';
 }
 
-/* ---------- Konfigurasi ---------- */
-
 function config_defaults(): array
 {
     return [
         'nama' => 'Bawaan', 'kecepatan_teks' => 30, 'auto_delay' => 2500,
-        'ukuran_font' => 20, 'volume' => 50, 'tema' => 'malam', 'salju' => 1, 'aktif' => 1,
+        'ukuran_font' => 20, 'volume' => 50, 'tema' => 'fajar', 'salju' => 1, 'aktif' => 1,
     ];
 }
 
-/** Preset konfigurasi yang sedang aktif. Dibuatkan otomatis kalau pemain belum punya. */
 function config_aktif(int $uid): array
 {
     $row = one('SELECT * FROM konfigurasi WHERE user_id = ? AND aktif = 1 ORDER BY id LIMIT 1', [$uid]);
@@ -109,7 +95,6 @@ function config_aktif(int $uid): array
     return $row;
 }
 
-/** Data awal untuk akun baru: baris afeksi tiap karakter + satu preset konfigurasi. */
 function seed_user_defaults(int $uid): void
 {
     afeksi_simpan_map($uid, array_fill_keys(array_keys(story_karakter()), 0));

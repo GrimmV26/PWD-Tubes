@@ -1,5 +1,4 @@
 <?php
-/** Login, register, logout. Password disimpan dengan password_hash (bcrypt), tidak pernah plain text. */
 
 function current_user(): ?array
 {
@@ -17,12 +16,11 @@ function current_user(): ?array
     return $cache = $u;
 }
 
-/** Pasang di bagian atas halaman yang wajib login. Mengembalikan data user. */
 function require_login(): array
 {
     $u = current_user();
     if (!$u) {
-        redirect('login.php');
+        redirect('auth/login.php');
     }
     return $u;
 }
@@ -44,7 +42,6 @@ function logout_user(): void
     session_destroy();
 }
 
-/** Cek username+password. Mengembalikan [id|null, pesan error]. Ada pembatasan percobaan gagal. */
 function login_attempt(string $username, string $password): array
 {
     if (($_SESSION['gagal'] ?? 0) >= 5 && time() < ($_SESSION['gagal_sampai'] ?? 0)) {
@@ -63,7 +60,6 @@ function login_attempt(string $username, string $password): array
     return [null, 'Username atau password salah.'];
 }
 
-/** Daftar akun baru. Mengembalikan [id|null, daftar error]. */
 function register_user(string $username, string $nama, string $password, string $password2): array
 {
     $err = [];

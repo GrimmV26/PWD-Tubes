@@ -1,13 +1,5 @@
 <?php
-/**
- * CRUD 3: KONFIGURASI (preset tampilan, kecepatan teks, dan suara)
- *   Create : buat preset baru
- *   Read   : daftar preset (yang aktif diberi lencana)
- *   Update : ubah isi preset, atau tekan "Aktifkan" untuk memakainya
- *   Delete : hapus preset (minimal harus tersisa satu)
- * Preset aktif dipakai di seluruh aplikasi: tema warna, salju, dan pengaturan membaca di dalam game.
- */
-require_once __DIR__ . '/includes/bootstrap.php';
+require_once __DIR__ . '/../includes/bootstrap.php';
 $user = require_login();
 $uid  = (int)$user['id'];
 
@@ -15,10 +7,9 @@ const MAKS_PRESET = 12;
 
 $errors = [];
 $form   = config_defaults() + ['id' => 0];
-$form['nama'] = '';
+$form['nama']  = '';
 $form['aktif'] = 0;
 
-/** Ambil dan rapikan input form. */
 function baca_form(): array
 {
     return [
@@ -28,7 +19,7 @@ function baca_form(): array
         'auto_delay'     => clamp_int(post('auto_delay', '2500'), 500, 8000),
         'ukuran_font'    => clamp_int(post('ukuran_font', '20'), 14, 30),
         'volume'         => clamp_int(post('volume', '50'), 0, 100),
-        'tema'           => post('tema', 'malam'),
+        'tema'           => post('tema', 'fajar'),
         'salju'          => isset($_POST['salju']) ? 1 : 0,
     ];
 }
@@ -36,8 +27,12 @@ function baca_form(): array
 function validasi_config(array $f): array
 {
     $err = [];
-    if ($f['nama'] === '' || mb_strlen($f['nama']) > 40) $err[] = 'Nama preset wajib diisi (maksimal 40 karakter).';
-    if (!isset(TEMA_LIST[$f['tema']])) $err[] = 'Tema tidak valid.';
+    if ($f['nama'] === '' || mb_strlen($f['nama']) > 40) {
+        $err[] = 'Nama preset wajib diisi (maksimal 40 karakter).';
+    }
+    if (!isset(TEMA_LIST[$f['tema']])) {
+        $err[] = 'Tema tidak valid.';
+    }
     return $err;
 }
 
@@ -53,28 +48,52 @@ if (is_post()) {
         }
         if (!$errors) {
             $adaAktif = (int)val('SELECT COUNT(*) FROM konfigurasi WHERE user_id = ? AND aktif = 1', [$uid]) > 0;
-            q('INSERT INTO konfigurasi (user_id, nama, kecepatan_teks, auto_delay, ukuran_font, volume, tema, salju, aktif, updated_at)
-               VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-              [$uid, $form['nama'], $form['kecepatan_teks'], $form['auto_delay'], $form['ukuran_font'], $form['volume'],
-               $form['tema'], $form['salju'], $adaAktif ? 0 : 1, now()]);
+            q(
+                'INSERT INTO konfigurasi (user_id, nama, kecepatan_teks, auto_delay, ukuran_font, volume, tema, salju, aktif, updated_at)
+                 VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                [
+                    $uid,
+                    $form['nama'],
+                    $form['kecepatan_teks'],
+                    $form['auto_delay'],
+                    $form['ukuran_font'],
+                    $form['volume'],
+                    $form['tema'],
+                    $form['salju'],
+                    $adaAktif ? 0 : 1,
+                    now(),
+                ]
+            );
             flash('success', 'Preset dibuat!');
-            redirect('konfigurasi.php');
+            redirect('crud/konfigurasi.php');
         }
     } elseif ($aksi === 'ubah') {
         $form = baca_form();
         $row  = one('SELECT * FROM konfigurasi WHERE id = ? AND user_id = ?', [$form['id'], $uid]);
         if (!$row) {
             flash('error', 'Preset tidak ditemukan.');
-            redirect('konfigurasi.php');
+            redirect('crud/konfigurasi.php');
         }
         $errors = validasi_config($form);
         if (!$errors) {
-            q('UPDATE konfigurasi SET nama = ?, kecepatan_teks = ?, auto_delay = ?, ukuran_font = ?, volume = ?, tema = ?, salju = ?, updated_at = ?
-               WHERE id = ? AND user_id = ?',
-              [$form['nama'], $form['kecepatan_teks'], $form['auto_delay'], $form['ukuran_font'], $form['volume'],
-               $form['tema'], $form['salju'], now(), $row['id'], $uid]);
+            q(
+                'UPDATE konfigurasi SET nama = ?, kecepatan_teks = ?, auto_delay = ?, ukuran_font = ?, volume = ?, tema = ?, salju = ?, updated_at = ?
+                 WHERE id = ? AND user_id = ?',
+                [
+                    $form['nama'],
+                    $form['kecepatan_teks'],
+                    $form['auto_delay'],
+                    $form['ukuran_font'],
+                    $form['volume'],
+                    $form['tema'],
+                    $form['salju'],
+                    now(),
+                    $row['id'],
+                    $uid,
+                ]
+            );
             flash('success', 'Preset diperbarui!');
-            redirect('konfigurasi.php');
+            redirect('crud/konfigurasi.php');
         }
     } elseif ($aksi === 'aktifkan') {
         $row = one('SELECT id, nama FROM konfigurasi WHERE id = ? AND user_id = ?', [(int)post('id'), $uid]);
@@ -85,7 +104,7 @@ if (is_post()) {
         } else {
             flash('error', 'Preset tidak ditemukan.');
         }
-        redirect('konfigurasi.php');
+        redirect('crud/konfigurasi.php');
     } elseif ($aksi === 'hapus') {
         $id  = (int)post('id');
         $row = one('SELECT * FROM konfigurasi WHERE id = ? AND user_id = ?', [$id, $uid]);
@@ -95,13 +114,13 @@ if (is_post()) {
             flash('error', 'Minimal harus ada satu preset.');
         } else {
             q('DELETE FROM konfigurasi WHERE id = ? AND user_id = ?', [$id, $uid]);
-            if ((int)$row['aktif'] === 1) {                    // yang dihapus sedang aktif -> aktifkan preset lain
+            if ((int)$row['aktif'] === 1) {
                 $lain = val('SELECT id FROM konfigurasi WHERE user_id = ? ORDER BY id LIMIT 1', [$uid]);
                 q('UPDATE konfigurasi SET aktif = 1 WHERE id = ?', [$lain]);
             }
             flash('success', 'Preset dihapus.');
         }
-        redirect('konfigurasi.php');
+        redirect('crud/konfigurasi.php');
     }
 } elseif (isset($_GET['ubah'])) {
     $row = one('SELECT * FROM konfigurasi WHERE id = ? AND user_id = ?', [(int)$_GET['ubah'], $uid]);
@@ -116,7 +135,7 @@ $presets = all('SELECT * FROM konfigurasi WHERE user_id = ? ORDER BY aktif DESC,
 $judul   = 'Konfigurasi';
 $halaman = 'konfigurasi';
 $head_js = ['assets/js/sakuga/slider.js', 'assets/js/konfigurasi.js'];
-require __DIR__ . '/includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 <div class="page-head">
     <div>
@@ -133,7 +152,7 @@ require __DIR__ . '/includes/header.php';
             <div class="alert alert-error" role="alert"><?= e($er) ?></div>
         <?php endforeach; ?>
 
-        <form method="post" class="form fx-form" id="form-config" action="<?= e(url('konfigurasi.php')) ?>">
+        <form method="post" class="form fx-form" id="form-config" action="<?= e(url('crud/konfigurasi.php')) ?>">
             <?= csrf_field() ?>
             <input type="hidden" name="aksi" value="<?= $mode ?>">
             <input type="hidden" name="id" value="<?= (int)$form['id'] ?>">
@@ -180,14 +199,14 @@ require __DIR__ . '/includes/header.php';
 
             <div class="preview" id="preview" data-tema="<?= e($form['tema']) ?>" aria-live="off">
                 <span class="preview-name">Pratinjau</span>
-                <p id="preview-text" data-full="[PLACEHOLDER] Salju turun pelan di luar jendela, dan lagu itu belum selesai."></p>
+                <p id="preview-text" data-full="Salju turun pelan di luar jendela, dan lagu itu belum selesai."></p>
             </div>
 
             <?= submit_ghost() ?>
             <div class="form-actions">
                 <sakuga-button type="submit"><?= $mode === 'ubah' ? 'Simpan perubahan' : 'Buat preset' ?></sakuga-button>
                 <?php if ($mode === 'ubah'): ?>
-                    <sakuga-button variant="secondary" data-href="<?= e(url('konfigurasi.php')) ?>">Batal</sakuga-button>
+                    <sakuga-button variant="secondary" data-href="<?= e(url('crud/konfigurasi.php')) ?>">Batal</sakuga-button>
                 <?php endif; ?>
             </div>
         </form>
@@ -217,7 +236,7 @@ require __DIR__ . '/includes/header.php';
                             <sakuga-button class="sm" type="submit">Aktifkan</sakuga-button>
                         </form>
                     <?php endif; ?>
-                    <sakuga-button class="sm" variant="secondary" data-href="<?= e(url('konfigurasi.php?ubah=' . (int)$p['id'])) ?>">Ubah</sakuga-button>
+                    <sakuga-button class="sm" variant="secondary" data-href="<?= e(url('crud/konfigurasi.php?ubah=' . (int)$p['id'])) ?>">Ubah</sakuga-button>
                     <?php if (count($presets) > 1): ?>
                         <form method="post" class="inline fx-form" data-confirm="Hapus preset &quot;<?= e($p['nama']) ?>&quot;?">
                             <?= csrf_field() ?>
@@ -231,4 +250,4 @@ require __DIR__ . '/includes/header.php';
         <?php endforeach; ?>
     </section>
 </div>
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

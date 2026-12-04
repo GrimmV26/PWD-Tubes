@@ -1,0 +1,657 @@
+==============================================================================
+CATATAN KODE  -  Yuki no Oto
+==============================================================================
+
+Semua komentar yang dulu ada di dalam kode (PHP, JavaScript, CSS, SQL, dan komentar HTML di
+template) dikumpulkan di sini, per file. Kode sendiri sudah bersih dari komentar.
+
+Cara membaca:
+  [kepala file]  penjelasan umum file itu (dulu di bagian paling atas)
+  [sebelum]      komentar yang dulu berada tepat di atas baris kode yang ditulis sesudahnya
+  [di baris]     komentar yang dulu menempel di ujung baris kode yang ditulis
+
+Tidak termasuk: assets/js/sakuga/ (pustaka pihak ketiga, dibiarkan apa adanya beserta lisensinya).
+Panduan mengisi cerita ada di PANDUAN-CERITA.txt; panduan sprite, CG, splash, dan BGM ada di
+README.txt di dalam masing-masing folder assets/.
+
+------------------------------------------------------------------------------
+afeksi.php
+------------------------------------------------------------------------------
+
+[kepala file]
+    CRUD 2: AFEKSI (tingkat kedekatan pemain dengan tiap karakter)
+      Create : tambah data afeksi untuk karakter yang belum punya (nilai awal selalu 0)
+      Read   : daftar kedekatan + bar + tingkatan
+      Update : ubah catatan saja; nilai tidak bisa diubah manual (form tidak punya input nilai, server juga mengabaikannya)
+      Delete : hapus data (di game dianggap kembali ke 0)
+    Nilai hanya berubah otomatis saat pemain memilih pilihan atau mencapai baris ber-afeksi di dalam permainan.
+
+[di baris] if (!$c) continue;
+    karakter sudah dihapus dari story.json
+
+------------------------------------------------------------------------------
+api/game.php
+------------------------------------------------------------------------------
+
+[kepala file]
+    API kecil untuk permainan (dipanggil lewat fetch dari assets/js/vn.js).
+    Semua request: POST, JSON, header X-CSRF-Token, wajib login.
+
+    aksi:
+      afeksi      -> simpan nilai afeksi terbaru (UPDATE/INSERT tabel afeksi)
+      daftar_save -> daftar savedata (READ)
+      simpan      -> buat savedata baru (CREATE) atau timpa yang sudah ada (UPDATE)
+      preset      -> aktifkan preset konfigurasi lain (UPDATE tabel konfigurasi)
+
+[sebelum]  function bersihkan_snapshot($s): array
+    Bersihkan snapshot dari klien sebelum disimpan.
+
+[sebelum]  $row = one('SELECT id, label FROM savedata WHERE id = ? AND user_id = ?', [$id, $uid]);
+    UPDATE: timpa slot yang ada
+
+[sebelum]  if ((int)val('SELECT COUNT(*) FROM savedata WHERE user_id = ?', [$uid]) >= 50) {
+    CREATE: slot baru
+
+------------------------------------------------------------------------------
+assets/css/style.css
+------------------------------------------------------------------------------
+
+[kepala file]
+    ==========================================================
+       Yuki no Oto: tema musim dingin
+       Warna tombol sakuga diatur lewat variabel --sk-* di bawah
+       ==========================================================
+
+[kepala file]
+    ---------- Tema (dipilih lewat data-tema di <body> atau elemen pratinjau) ----------
+
+[sebelum]  *, *::before, *::after { box-sizing: border-box; }
+    ---------- Dasar ----------
+
+[sebelum]  .sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    ---------- Latar dekoratif ----------
+
+[sebelum]  sakuga-button { margin: 0 8px 8px 0; }
+    ---------- Tombol sakuga ----------
+
+[sebelum]  .topbar {
+    ---------- Navigasi ----------
+
+[sebelum]  .wrap { position: relative; z-index: 2; max-width: 1120px; margin: 0 auto; padding: 32px clamp(16px,
+    ---------- Kerangka halaman ----------
+
+[sebelum]  .auth-card { width: min(440px, 100%); padding: clamp(24px, 5vw, 38px); }
+    ---------- Auth ----------
+
+[sebelum]  .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(24px, 5vw, 64px); align-items: 
+    ---------- Beranda ----------
+
+[sebelum]  .page-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-w
+    ---------- Halaman CRUD ----------
+
+[sebelum]  .form { display: grid; gap: 16px; }
+    ---------- Form ----------
+
+[sebelum]  body.layout-game { overflow: hidden; background: #05070f; }
+    ==========================================================
+       LAYAR PERMAINAN
+       ==========================================================
+
+[sebelum]  .chapter-art { position: absolute; inset: 0; display: none; }
+    splash bab: gambar layar penuh di belakang judul ("splash" di story.json -> assets/img/splash/)
+
+[sebelum]  .cg-layer { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+    CG kejadian: lapisan di atas sprite, di bawah kotak teks
+
+[sebelum]  .modal { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: 16px
+    ---------- Modal ----------
+
+[sebelum]  .wrap-menu { max-width: none; padding: 0; }
+    ---------- Beranda: layout menu utama (judul + tombol di kiri, ilustrasi besar di kanan) ----------
+
+[sebelum]  @media (max-width: 860px) {
+    ---------- Responsif ----------
+
+[sebelum]  .chars.no-speaker .ch.show { filter: brightness(.9) saturate(.95); }
+    sorot karakter: kalau tidak ada yang bicara (narasi), semua tampil normal
+
+------------------------------------------------------------------------------
+assets/js/app.js
+------------------------------------------------------------------------------
+
+[kepala file]
+    app.js: skrip umum untuk semua halaman
+     - efek salju (canvas)
+     - toast sakuga untuk pesan sukses
+     - tombol sakuga dengan data-href (pindah halaman setelah animasi sempat tampil)
+     - form .fx-form (jeda singkat sebelum submit) + dialog konfirmasi (data-confirm)
+
+[di baris] const IMPACT_MS = 420;
+    lama menunggu supaya efek tombol sakuga sempat terlihat
+
+[sebelum]  const Snow = {
+    ---------------- Salju ----------------
+
+[di baris] const z = Math.random();
+    kedalaman: kecil = jauh
+
+[sebelum]  function confirmBox(message) {
+    ---------------- Dialog konfirmasi ----------------
+    Memakai <div> biasa (bukan <dialog>) supaya efek tombol sakuga tetap terlihat di atasnya.
+
+[sebelum]  document.addEventListener('click', async (ev) => {
+    ---------------- Tombol pindah halaman ----------------
+
+[sebelum]  document.addEventListener('submit', async (ev) => {
+    ---------------- Form dengan jeda animasi + konfirmasi ----------------
+
+[sebelum]  async function showFlash() {
+    ---------------- Toast sakuga (pesan sukses) ----------------
+
+[sebelum]  document.addEventListener('DOMContentLoaded', () => {
+    ---------------- Inisialisasi ----------------
+
+------------------------------------------------------------------------------
+assets/js/bgm.js
+------------------------------------------------------------------------------
+
+[kepala file]
+    bgm.js: musik latar.  Dipakai vn.js lewat window.BGM.
+
+      BGM.init(aset)     aset.bgm = { nama: url } dari PHP (lihat includes/aset.php)
+      BGM.play(nama)     putar <nama> berulang, pindah lagu dengan crossfade
+      BGM.stop()         hentikan dengan fade out
+      BGM.volume(0..1)   volume (dari preset Konfigurasi)
+
+    File lagu: assets/audio/bgm/<nama>.mp3|ogg|wav|m4a  (taruh + rename saja).
+    Di data/story.json: "bgm": "nama" memutar, "bgm": "stop" (atau null) menghentikan.
+    Browser menolak suara sebelum pemain berinteraksi; kalau ditolak, lagu mulai pada klik/tombol pertama.
+
+[di baris] let files = {}, vol = 0.5, cur = null, pending = null;
+    cur = { nama, a }
+
+[di baris] if (p && p.catch) p.catch(() => { pending = c; });
+    autoplay ditolak: coba lagi saat interaksi
+
+------------------------------------------------------------------------------
+assets/js/cg.js
+------------------------------------------------------------------------------
+
+[kepala file]
+    cg.js: latar / CG.  window.CG.html(nama, aset) -> string HTML
+
+    Gambar untuk 'nama' (isi 'bg' atau 'cg' di data/story.json) dicari di
+    assets/img/cg/<nama>.jpg|png|webp|gif (taruh + rename saja, tanpa ubah kode).
+    Kalau file tidak ada, lapisan dikosongkan dan peringatan muncul di console browser.
+    Daftar file yang ada dikirim PHP lewat aset.cg (lihat includes/aset.php).
+
+[sebelum]  has: (nama, aset) => !!(aset && aset.cg && aset.cg[String(nama).toLowerCase()]),
+    true kalau ada file CG bernama ini di assets/img/cg/
+
+[di baris] nama = nama == null ? nama : String(nama).toLowerCase();
+    nama file dipetakan huruf kecil oleh PHP
+
+------------------------------------------------------------------------------
+assets/js/konfigurasi.js
+------------------------------------------------------------------------------
+
+[kepala file]
+    konfigurasi.js: pratinjau langsung di halaman Konfigurasi
+    (kecepatan ketik, ukuran huruf, dan tema berubah seketika saat slider/pilihan digeser).
+
+[sebelum]  form.addEventListener('input', type);
+    slider sakuga memancarkan event input/change seperti input biasa
+
+------------------------------------------------------------------------------
+assets/js/menu.js
+------------------------------------------------------------------------------
+
+[kepala file]
+    menu.js: ilustrasi di sisi kanan menu utama (index.php).
+      - Ada assets/img/cg/menu.jpg (atau .png/.webp)? Itu yang ditampilkan, satu ilustrasi utuh.
+      - Kalau belum ada: latar BG_MENU + sprite dua karakter pertama dari assets/img/sprite/.
+
+[di baris] const BG_MENU = 'atap-salju';
+    nama file di assets/img/cg/ yang dipakai kalau menu.jpg tidak ada
+
+------------------------------------------------------------------------------
+assets/js/sprite.js
+------------------------------------------------------------------------------
+
+[kepala file]
+    sprite.js: sprite karakter.  window.Sprite.html(id, karakter, ekspresi, aset) -> string HTML
+
+    Urutan pencarian gambar untuk karakter 'a' dengan ekspresi 'senang':
+      1. assets/img/sprite/a_senang.png   (png/webp/gif/jpg; <id>_<ekspresi>)
+      2. assets/img/sprite/a.png          (satu gambar untuk semua ekspresi)
+    Kalau keduanya tidak ada, karakter tidak tampil dan peringatan muncul di console browser.
+    Daftar file yang ada dikirim PHP lewat aset.sprite (lihat includes/aset.php).
+
+------------------------------------------------------------------------------
+assets/js/vn.js
+------------------------------------------------------------------------------
+
+[kepala file]
+    vn.js: mesin visual novel.
+    Data masuk dari PHP lewat window.VN (lihat play.php). Cerita ditulis di data/story.json (dibaca includes/cerita.php).
+
+    Alur singkat:
+      gotoScene(id) -> step() -> exec(baris) -> showText / showChoices / lompat
+      Sebelum tiap baris dijalankan, kondisi disimpan sebagai "checkpoint". Savedata memakai checkpoint itu,
+      jadi saat dimuat baris yang sama dijalankan ulang dengan kondisi yang persis sama.
+
+[di baris] const obj = (x) => (x && typeof x === 'object' && !Array.isArray(x) ? x : {});
+    PHP mengirim {} kosong sebagai []
+
+[sebelum]  const num = (v, d) => (Number.isFinite(Number(v)) ? Number(v) : d);
+    ---------------- Konfigurasi ----------------
+
+[sebelum]  const Sfx = (() => {
+    ---------------- Suara (disintesis, tanpa file audio) ----------------
+
+[sebelum]  async function api(aksi, data = {}) {
+    ---------------- API ----------------
+
+[di baris] try { j = await r.json(); } catch (_) {}
+    respons bukan JSON
+
+[sebelum]  const zero = () => Object.fromEntries(Object.keys(CH).map((k) => [k, 0]));
+    ---------------- State ----------------
+
+[sebelum]  function setBg(key, instant) {
+    ---------------- Latar & karakter ----------------
+
+[sebelum]  function setCg(key, instant) {
+    CG kejadian di atas sprite: 'cg' => 'nama' menampilkan (assets/img/cg/<nama>.jpg), 'cg' => null menutup
+
+[sebelum]  function setBgm(nama) {
+    ---------------- BGM ----------------
+    'bgm' => 'nama' memutar, 'bgm' => 'stop' atau null menghentikan. File: assets/audio/bgm/<nama>.mp3
+
+[sebelum]  function renderHud() {
+    ---------------- HUD & afeksi ----------------
+
+[sebelum]  function finishLine() {
+    ---------------- Teks ----------------
+
+[sebelum]  function fatal(msg) {
+    ---------------- Alur cerita ----------------
+
+[sebelum]  async function chapterCard(sc) {
+    Kartu judul bab. info = bab_info dari story.json: { label, splash, bgm, durasi, teks }
+
+[di baris] await wait(480);
+    beri waktu efek tombol sakuga
+
+[sebelum]  function setAuto(v) {
+    ---------------- Auto / Skip ----------------
+
+[sebelum]  const modals = ['modal-save', 'modal-log', 'modal-menu'].map($);
+    ---------------- Modal ----------------
+
+[sebelum]  const bind = (id, fn) => $(id).addEventListener('click', () => { Sfx.unlock(); fn(); if (document.ac
+    ---------------- Tombol & input ----------------
+
+[sebelum]  function preload(aset) {
+    ---------------- Mulai ----------------
+    muat gambar lebih dulu supaya pergantian ekspresi/latar tidak berkedip
+
+------------------------------------------------------------------------------
+cek-cerita.php
+------------------------------------------------------------------------------
+
+[kepala file]
+    Pemeriksa cerita: baca data/story.json lalu tunjukkan kesalahan (id adegan salah, karakter belum didaftarkan,
+    file sprite/CG/BGM yang belum ada, adegan yang tidak pernah tercapai, dst).
+    Kalau penulisan JSON-nya sendiri salah, halaman kesalahan dari includes/cerita.php yang muncul (lengkap dengan nomor baris).
+    Buka lewat alamat langsung: cek-cerita.php (perlu login).
+
+[di baris] $story = story();
+    kalau JSON rusak, berhenti di sini dengan penjelasan baris/kolom
+
+------------------------------------------------------------------------------
+config.php
+------------------------------------------------------------------------------
+
+[kepala file]
+    KONFIGURASI APLIKASI
+    Ubah nilai di bawah ini sesuai kebutuhan kelompok.
+
+[kepala file]
+    Judul visual novel (tampil di halaman login, menu, dan judul tab)
+
+[sebelum]  define('DB_DRIVER', 'mysql');
+    Database: 'mysql' (XAMPP + phpMyAdmin) atau 'sqlite' (tanpa perlu MySQL)
+
+[sebelum]  define('DB_HOST', '127.0.0.1');
+    Pengaturan MySQL (nilai bawaan XAMPP)
+
+[sebelum]  define('DB_SQLITE_PATH', __DIR__ . '/data/yuki.sqlite');
+    Lokasi file database kalau memakai SQLite
+
+[sebelum]  if (!defined('BASE_URL')) {
+    BASE_URL otomatis (mis. "/yuki-vn" kalau ditaruh di htdocs/yuki-vn). Kosong kalau di root.
+
+------------------------------------------------------------------------------
+database.sql
+------------------------------------------------------------------------------
+
+[kepala file]
+    Skema database Yuki no Oto (MySQL / MariaDB)
+    Impor lewat phpMyAdmin, atau jalankan install.php yang membuat tabel yang sama.
+    Tabel CRUD: afeksi, savedata, konfigurasi. users dipakai untuk login.
+
+------------------------------------------------------------------------------
+includes/aset.php
+------------------------------------------------------------------------------
+
+[kepala file]
+    Pemindai folder aset. Hasilnya dikirim ke JavaScript supaya mengganti placeholder cukup dengan
+    menaruh file + memberi nama yang sesuai (tanpa mengubah kode).
+
+      assets/img/sprite/<id>_<ekspresi>.png   mis. a_senang.png   (a.png = untuk semua ekspresi)
+      assets/img/cg/<nama>.jpg                mis. ruang-musik.jpg, menu.jpg
+      assets/audio/bgm/<nama>.mp3             mis. judul.mp3
+      assets/img/splash/<nama>.jpg            gambar layar pembuka bab, mis. bab1.jpg
+
+[kepala file]
+    File di $dir yang cocok dengan $pola: daftar [hasil regex, path relatif, waktu ubah].
+
+[sebelum]  function aset_manifest(): array
+    Peta aset yang ada: ['sprite' => [id => [ekspresi|'_' => url]], 'cg' => [nama => url], 'bgm' => [nama => url], 'splash' => [nama => url]]
+
+------------------------------------------------------------------------------
+includes/auth.php
+------------------------------------------------------------------------------
+
+[kepala file]
+    Login, register, logout. Password disimpan dengan password_hash (bcrypt), tidak pernah plain text.
+
+[sebelum]  function require_login(): array
+    Pasang di bagian atas halaman yang wajib login. Mengembalikan data user.
+
+[sebelum]  function login_attempt(string $username, string $password): array
+    Cek username+password. Mengembalikan [id|null, pesan error]. Ada pembatasan percobaan gagal.
+
+[sebelum]  function register_user(string $username, string $nama, string $password, string $password2): array
+    Daftar akun baru. Mengembalikan [id|null, daftar error].
+
+------------------------------------------------------------------------------
+includes/bootstrap.php
+------------------------------------------------------------------------------
+
+[kepala file]
+    Dimuat di awal setiap halaman: konfigurasi, session, fungsi bantu, database.
+
+------------------------------------------------------------------------------
+includes/cerita.php
+------------------------------------------------------------------------------
+
+[kepala file]
+    Pemuat cerita: membaca data/story.json lalu merapikannya menjadi struktur yang dipakai game.
+
+    Format file (lihat PANDUAN-CERITA.txt):
+      - JSON biasa. Komentar (// dan /* *\/) dan koma di akhir daftar juga ditoleransi.
+      - Kunci yang diawali "_" (mis. "_catatan") diabaikan: pakai untuk catatan pribadi.
+      - Satu baris cerita boleh ditulis sebagai teks saja:
+           "Narasi biasa."                 -> narasi
+           "a: Halo, {nama}!"              -> dialog karakter a
+           "a(senang): Halo, {nama}!"      -> dialog karakter a dengan ekspresi senang (sekalian ditampilkan)
+      - 'bab' sebuah adegan boleh berupa teks, atau objek {judul, label, splash, bgm, durasi}.
+      - 'daftar_bab' boleh dihilangkan: otomatis dari semua adegan yang punya 'bab'.
+
+[sebelum]  function cerita_bersihkan(string $raw): string
+    ---------- Membaca file ----------
+
+[sebelum]  function cerita_bersihkan(string $raw): string
+    Ubah komentar menjadi spasi dan buang koma penutup, di luar string. Panjang teks dan nomor baris
+    tidak berubah, jadi posisi galat dari JSON.parse di peramban tetap sama dengan file aslinya.
+
+[sebelum]  $str = false;
+    1) komentar -> spasi
+
+[sebelum]  $raw = $out;
+    2) koma sebelum ] atau } -> spasi
+
+[sebelum]  function cerita_halaman_galat(string $pesan, ?string $teks): void
+    Halaman kesalahan ramah kalau story.json rusak. Menunjukkan baris dan kolom galat (dihitung di peramban).
+
+[sebelum]  function cerita_muat(): array
+    Baca cerita mentah (sudah dinormalisasi).
+
+[sebelum]  function cerita_tanpa_catatan(array $a): array
+    ---------- Merapikan struktur ----------
+
+[sebelum]  function cerita_tanpa_catatan(array $a): array
+    Buang kunci yang diawali "_" (catatan penulis).
+
+[sebelum]  function cerita_baris_teks(string $s, array $karakter): array
+    "a(senang): teks" -> dialog; selain itu narasi. Id harus karakter yang terdaftar supaya narasi biasa tidak salah baca.
+
+[di baris] $info['teks'] = false;
+    splash sudah memuat judul sendiri
+
+[sebelum]  function cerita_tujuan_baris(array $b): array
+    ---------- Pemeriksa cerita (dipakai cek-cerita.php) ----------
+
+[sebelum]  function cerita_tujuan_baris(array $b): array
+    Semua id adegan yang dituju sebuah baris.
+
+[sebelum]  function cerita_periksa(array $s, array $aset): array
+    Periksa isi cerita. Hasil: ['galat' => [...], 'peringatan' => [...], 'ringkas' => [...], 'ending' => [...]]
+    galat = pasti rusak saat dimainkan; peringatan = jalan tapi mungkin tidak sesuai maksud.
+
+[sebelum]  if (isset($sc[$s['mulai']])) {
+    adegan yang tidak pernah dicapai dari awal cerita
+
+------------------------------------------------------------------------------
+includes/db.php
+------------------------------------------------------------------------------
+
+[kepala file]
+    Koneksi database memakai PDO (aman dari SQL injection kalau selalu pakai prepared statement).
+    Mendukung MySQL (XAMPP) dan SQLite.
+
+[sebelum]  function q(string $sql, array $params = []): PDOStatement
+    Jalankan query dengan parameter, kembalikan statement.
+
+[sebelum]  function all(string $sql, array $params = []): array
+    Ambil banyak baris.
+
+[sebelum]  function one(string $sql, array $params = []): ?array
+    Ambil satu baris (atau null).
+
+[sebelum]  function val(string $sql, array $params = [])
+    Ambil satu nilai.
+
+------------------------------------------------------------------------------
+includes/footer.php
+------------------------------------------------------------------------------
+
+[kepala file]
+    Penutup halaman: elemen toast sakuga + pesan flash sukses.
+
+------------------------------------------------------------------------------
+includes/game.php
+------------------------------------------------------------------------------
+
+[kepala file]
+    Fungsi data permainan: cerita, afeksi, konfigurasi. Dipakai halaman CRUD dan API.
+
+[sebelum]  function story(): array
+    ---------- Cerita (dibaca dari data/story.json lewat includes/cerita.php) ----------
+
+[sebelum]  function story_judul_adegan(string $id): string
+    Judul bab dari id adegan (kalau adegan tidak punya judul bab, pakai id-nya).
+
+[sebelum]  function afeksi_map(int $uid): array
+    ---------- Afeksi ----------
+
+[sebelum]  function afeksi_map(int $uid): array
+    Peta karakter => nilai (karakter tanpa data dianggap 0).
+
+[sebelum]  function afeksi_simpan_map(int $uid, array $map): void
+    Simpan peta karakter => nilai ke tabel afeksi (update kalau sudah ada, kalau belum insert).
+
+[sebelum]  function afeksi_chips(array $map): string
+    Deretan chip kecil "nama + nilai" untuk peta afeksi (dipakai di kartu savedata dan beranda).
+
+[sebelum]  function config_defaults(): array
+    ---------- Konfigurasi ----------
+
+[sebelum]  function config_aktif(int $uid): array
+    Preset konfigurasi yang sedang aktif. Dibuatkan otomatis kalau pemain belum punya.
+
+[sebelum]  function seed_user_defaults(int $uid): void
+    Data awal untuk akun baru: baris afeksi tiap karakter + satu preset konfigurasi.
+
+------------------------------------------------------------------------------
+includes/header.php
+------------------------------------------------------------------------------
+
+[kepala file]
+    Pembuka halaman (<head>, navigasi). Variabel yang bisa diset sebelum require:
+      $judul    judul halaman
+      $layout   'app' (bernavigasi) | 'auth' (login/register) | 'game' (layar penuh)
+      $halaman  penanda menu aktif: beranda | savedata | afeksi | konfigurasi
+      $head_js  daftar file JS tambahan, mis. ['assets/js/sakuga/slider.js']
+      $wrap_class kelas tambahan untuk <main> (mis. 'wrap-menu' = tanpa batas lebar)
+
+[sebelum]  $__alerts = [];
+    success -> toast sakuga, sisanya -> kotak pesan di atas halaman
+
+------------------------------------------------------------------------------
+includes/helpers.php
+------------------------------------------------------------------------------
+
+[kepala file]
+    Fungsi-fungsi kecil yang dipakai di banyak halaman.
+
+[kepala file]
+    Escape output HTML (cegah XSS).
+
+[sebelum]  function url(string $path = ''): string
+    Buat URL absolut-terhadap-aplikasi, mis. url('login.php').
+
+[sebelum]  function post(string $key, string $default = ''): string
+    Ambil input POST yang sudah di-trim.
+
+[sebelum]  function submit_ghost(): string
+    Tombol submit asli yang disembunyikan. Tombol sakuga (komponen custom) tidak dihitung sebagai
+    "default button", jadi tanpa ini menekan Enter di dalam kolom teks tidak mengirim form.
+
+[sebelum]  function flash(string $type, string $message): void
+    ---------- Flash message (pesan sekali tampil, disimpan di session) ----------
+
+[sebelum]  function csrf_token(): string
+    ---------- CSRF ----------
+
+[sebelum]  function csrf_verify(): void
+    Hentikan request kalau token CSRF salah.
+
+[sebelum]  function waktu_relatif(?string $dt): string
+    ---------- Format tampilan ----------
+
+[sebelum]  function tingkat_afeksi(int $n): string
+    Label tingkat kedekatan berdasarkan nilai afeksi 0-100.
+
+[sebelum]  function clamp_int($v, int $min, int $max): int
+    Batasi angka ke rentang tertentu.
+
+------------------------------------------------------------------------------
+includes/schema.php
+------------------------------------------------------------------------------
+
+[kepala file]
+    Skema database. Dipakai oleh install.php (dan database.sql dibuat dari sini).
+    Empat tabel: users (login) + tiga tabel CRUD: afeksi, savedata, konfigurasi.
+
+[sebelum]  "CREATE TABLE IF NOT EXISTS users (
+    Akun pemain (untuk login)
+
+[sebelum]  "CREATE TABLE IF NOT EXISTS afeksi (
+    CRUD 1: tingkat kedekatan pemain dengan tiap karakter
+
+[sebelum]  "CREATE TABLE IF NOT EXISTS savedata (
+    CRUD 2: slot simpanan permainan
+
+[sebelum]  "CREATE TABLE IF NOT EXISTS konfigurasi (
+    CRUD 3: preset konfigurasi tampilan dan suara
+
+------------------------------------------------------------------------------
+install.php
+------------------------------------------------------------------------------
+
+[kepala file]
+    Pemasang database. Buka sekali di browser lalu tekan tombol "Pasang Database".
+    Aman dijalankan berulang (CREATE TABLE IF NOT EXISTS). Hapus file ini kalau aplikasi sudah dipublikasikan.
+
+[sebelum]  if ((int)val('SELECT COUNT(*) FROM users WHERE username = ?', ['demo']) === 0) {
+    Akun demo supaya bisa langsung dicoba
+
+------------------------------------------------------------------------------
+konfigurasi.php
+------------------------------------------------------------------------------
+
+[kepala file]
+    CRUD 3: KONFIGURASI (preset tampilan, kecepatan teks, dan suara)
+      Create : buat preset baru
+      Read   : daftar preset (yang aktif diberi lencana)
+      Update : ubah isi preset, atau tekan "Aktifkan" untuk memakainya
+      Delete : hapus preset (minimal harus tersisa satu)
+    Preset aktif dipakai di seluruh aplikasi: tema warna, salju, dan pengaturan membaca di dalam game.
+
+[sebelum]  function baca_form(): array
+    Ambil dan rapikan input form.
+
+[di baris] if ((int)$row['aktif'] === 1) {
+    yang dihapus sedang aktif -> aktifkan preset lain
+
+------------------------------------------------------------------------------
+logout.php
+------------------------------------------------------------------------------
+
+[sebelum]  if (is_post()) {
+    Logout lewat POST + token CSRF supaya tidak bisa dipicu dari link luar.
+
+------------------------------------------------------------------------------
+play.php
+------------------------------------------------------------------------------
+
+[kepala file]
+    Layar permainan. Mode:
+      play.php?baru=1    cerita baru (afeksi direset)
+      play.php?lanjut=1  lanjut dari savedata terbaru
+      play.php?slot=ID   muat savedata tertentu
+
+[di baris] afeksi_simpan_map($uid, $snap['afeksi']);
+    memuat savedata = mengembalikan afeksi ke kondisi saat itu
+
+[sebelum]  <div id="modal-save" class="modal no-advance" hidden>
+    Modal: simpan
+
+[sebelum]  <div id="modal-log" class="modal no-advance" hidden>
+    Modal: log
+
+[sebelum]  <div id="modal-menu" class="modal no-advance" hidden>
+    Modal: menu
+
+------------------------------------------------------------------------------
+savedata.php
+------------------------------------------------------------------------------
+
+[kepala file]
+    CRUD 1: SAVEDATA (slot simpanan permainan)
+      Create : form "Buat savedata" (menyimpan awal bab pilihan, atau dari dalam game lewat tombol Simpan)
+      Read   : daftar kartu savedata milik pemain
+      Update : ubah label, catatan, dan bab
+      Delete : hapus savedata
+
+[di baris] $daftarBab = story()['daftar_bab'];
+    judul => id adegan
+
+[sebelum]  function validasi_save(array $f, array $daftarBab): array
+    Validasi input form; kembalikan daftar error.
+
+[di baris] if ($form['adegan'] !== $row['adegan']) {
+    pindah bab -> mulai dari awal bab

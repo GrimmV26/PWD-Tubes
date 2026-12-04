@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/includes/bootstrap.php';
+require_once __DIR__ . '/../includes/bootstrap.php';
 
 if (current_user()) {
     redirect('index.php');
@@ -27,7 +27,7 @@ if (is_post()) {
 
 $judul  = 'Daftar';
 $layout = 'auth';
-require __DIR__ . '/includes/header.php';
+require __DIR__ . '/../includes/header.php';
 ?>
 <section class="auth-card glass">
     <p class="eyebrow"><?= e(APP_TAGLINE) ?></p>
@@ -64,6 +64,6 @@ require __DIR__ . '/includes/header.php';
         </div>
     </form>
 
-    <p class="muted center">Sudah punya akun? <a href="<?= e(url('login.php')) ?>">Masuk</a></p>
+    <p class="muted center">Sudah punya akun? <a href="<?= e(url('auth/login.php')) ?>">Masuk</a></p>
 </section>
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>

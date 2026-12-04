@@ -3,63 +3,57 @@ require_once __DIR__ . '/includes/bootstrap.php';
 $user = require_login();
 $uid  = (int)$user['id'];
 
-$jumlahSave = (int)val('SELECT COUNT(*) FROM savedata WHERE user_id = ?', [$uid]);
+if (is_post() && post('aksi') === 'ganti_nama') {
+    csrf_verify();
+    $nama = post('nama');
+    $back = post('back', 'index.php');
+    $allowedBack = ['index.php', 'crud/savedata.php', 'crud/afeksi.php', 'crud/konfigurasi.php', 'vn/cek-cerita.php'];
+    $target = in_array($back, $allowedBack, true) ? $back : 'index.php';
+
+    if (mb_strlen($nama) < 2 || mb_strlen($nama) > 50) {
+        flash('error', 'Nama protagonis harus 2-50 karakter.');
+    } else {
+        q('UPDATE users SET nama_tampilan = ? WHERE id = ?', [$nama, $uid]);
+        flash('success', 'Nama protagonis diubah menjadi "' . $nama . '"!');
+    }
+    redirect($target);
+}
+
 $terakhir   = one('SELECT * FROM savedata WHERE user_id = ? ORDER BY updated_at DESC, id DESC LIMIT 1', [$uid]);
 $afeksi     = afeksi_map($uid);
 $chars      = story_karakter();
-$cfg        = config_aktif($uid);
 $adaProgres = array_sum($afeksi) > 0;
 
-$judul   = 'Beranda';
-$halaman = 'beranda';
+$judul      = 'Beranda';
+$halaman    = 'beranda';
+$wrap_class = 'wrap-menu';
+$head_js    = ['assets/js/cg.js', 'assets/js/sprite.js', 'assets/js/menu.js'];
 require __DIR__ . '/includes/header.php';
 ?>
-<section class="hero">
-    <div class="hero-main">
-        <p class="eyebrow"><?= e(APP_TAGLINE) ?></p>
+<section class="menu-omori">
+    <div class="menu-side">
         <h1 class="title"><?= e(APP_NAME) ?></h1>
-        <p class="lead">Selamat datang, <strong><?= e($user['nama_tampilan']) ?></strong>.<br>Salju sudah mulai turun. Siap melanjutkan ceritanya?</p>
 
-        <div class="menu-stack">
-            <sakuga-button
-                data-href="<?= e(url('play.php?baru=1')) ?>"
-                <?= $adaProgres ? 'data-confirm="Mulai cerita baru? Nilai afeksimu akan direset ke 0 (savedata tidak dihapus)."' : '' ?>>Mulai Baru</sakuga-button>
-            <sakuga-button data-href="<?= e(url('play.php?lanjut=1')) ?>" <?= $terakhir ? '' : 'disabled' ?>>Lanjutkan</sakuga-button>
-            <div class="menu-row">
-                <sakuga-button variant="secondary" data-href="<?= e(url('savedata.php')) ?>">Savedata</sakuga-button>
-                <sakuga-button variant="secondary" data-href="<?= e(url('afeksi.php')) ?>">Afeksi</sakuga-button>
-                <sakuga-button variant="secondary" data-href="<?= e(url('konfigurasi.php')) ?>">Konfigurasi</sakuga-button>
+        <div>
+            <div class="menu-stack">
+                <sakuga-button data-href="<?= e(url('vn/play.php?lanjut=1')) ?>" <?= $terakhir ? '' : 'disabled' ?>>Lanjutkan</sakuga-button>
+                <sakuga-button
+                    data-href="<?= e(url('vn/play.php?baru=1')) ?>"
+                    <?= $adaProgres ? 'data-confirm="Mulai cerita baru? Nilai afeksimu akan direset ke 0 (savedata tidak dihapus)."' : '' ?>>Mulai Baru</sakuga-button>
+                <sakuga-button data-href="<?= e(url('crud/konfigurasi.php')) ?>">Konfigurasi</sakuga-button>
             </div>
+            <p class="menu-note muted small">
+                <?php if ($terakhir): ?>
+                    Savedata terakhir: <?= e($terakhir['label']) ?> · <?= e($terakhir['bab_judul']) ?> · <?= e(waktu_relatif($terakhir['updated_at'])) ?>
+                <?php else: ?>
+                    Belum ada savedata. Mulai cerita lalu simpan dari dalam permainan.
+                <?php endif; ?>
+            </p>
         </div>
     </div>
 
-    <aside class="hero-side">
-        <div class="glass panel">
-            <h2 class="panel-title">Savedata terakhir</h2>
-            <?php if ($terakhir): ?>
-                <p class="big"><?= e($terakhir['label']) ?></p>
-                <p class="muted"><?= e($terakhir['bab_judul']) ?> · <?= e(waktu_relatif($terakhir['updated_at'])) ?></p>
-            <?php else: ?>
-                <p class="muted">Belum ada savedata. Mulai cerita lalu simpan dari dalam permainan.</p>
-            <?php endif; ?>
-            <p class="muted small"><?= $jumlahSave ?> slot tersimpan</p>
-        </div>
-
-        <div class="glass panel">
-            <h2 class="panel-title">Kedekatan</h2>
-            <?php foreach ($chars as $id => $c): $n = $afeksi[$id]; ?>
-                <div class="mini-bar" style="--c:<?= e($c['warna']) ?>">
-                    <div class="mini-bar-top"><span><?= e($c['nama']) ?></span><span class="muted"><?= e(tingkat_afeksi($n)) ?> · <?= $n ?></span></div>
-                    <div class="bar"><i style="width:<?= $n ?>%"></i></div>
-                </div>
-            <?php endforeach; ?>
-        </div>
-
-        <div class="glass panel">
-            <h2 class="panel-title">Konfigurasi aktif</h2>
-            <p class="big"><?= e($cfg['nama']) ?></p>
-            <p class="muted"><?= e(TEMA_LIST[$cfg['tema']] ?? 'Malam Salju') ?> · teks <?= (int)$cfg['kecepatan_teks'] ?> ms/huruf · volume <?= (int)$cfg['volume'] ?>%</p>
-        </div>
-    </aside>
+    <div class="menu-art" id="menu-art" aria-hidden="true"
+         data-chars="<?= e(json_encode($chars, JSON_UNESCAPED_UNICODE)) ?>"
+         data-aset="<?= e(json_encode(aset_manifest(), JSON_UNESCAPED_UNICODE)) ?>"></div>
 </section>
 <?php require __DIR__ . '/includes/footer.php'; ?>

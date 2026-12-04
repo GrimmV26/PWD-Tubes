@@ -1,13 +1,10 @@
 <?php
-/** Fungsi-fungsi kecil yang dipakai di banyak halaman. */
 
-/** Escape output HTML (cegah XSS). */
 function e($v): string
 {
     return htmlspecialchars((string)$v, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-/** Buat URL absolut-terhadap-aplikasi, mis. url('login.php'). */
 function url(string $path = ''): string
 {
     return BASE_URL . '/' . ltrim($path, '/');
@@ -24,7 +21,6 @@ function is_post(): bool
     return ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST';
 }
 
-/** Ambil input POST yang sudah di-trim. */
 function post(string $key, string $default = ''): string
 {
     return isset($_POST[$key]) && is_string($_POST[$key]) ? trim($_POST[$key]) : $default;
@@ -35,16 +31,10 @@ function now(): string
     return date('Y-m-d H:i:s');
 }
 
-/**
- * Tombol submit asli yang disembunyikan. Tombol sakuga (komponen custom) tidak dihitung sebagai
- * "default button", jadi tanpa ini menekan Enter di dalam kolom teks tidak mengirim form.
- */
 function submit_ghost(): string
 {
     return '<button type="submit" class="sr-only" tabindex="-1" aria-hidden="true">Kirim</button>';
 }
-
-/* ---------- Flash message (pesan sekali tampil, disimpan di session) ---------- */
 
 function flash(string $type, string $message): void
 {
@@ -57,8 +47,6 @@ function flash_pull(): array
     unset($_SESSION['flash']);
     return $f;
 }
-
-/* ---------- CSRF ---------- */
 
 function csrf_token(): string
 {
@@ -73,7 +61,6 @@ function csrf_field(): string
     return '<input type="hidden" name="_csrf" value="' . e(csrf_token()) . '">';
 }
 
-/** Hentikan request kalau token CSRF salah. */
 function csrf_verify(): void
 {
     $sent = $_POST['_csrf'] ?? ($_SERVER['HTTP_X_CSRF_TOKEN'] ?? '');
@@ -82,8 +69,6 @@ function csrf_verify(): void
         exit('Sesi kedaluwarsa atau token tidak valid. Muat ulang halaman lalu coba lagi.');
     }
 }
-
-/* ---------- Format tampilan ---------- */
 
 function waktu_relatif(?string $dt): string
 {
@@ -98,7 +83,6 @@ function waktu_relatif(?string $dt): string
     return date('d M Y', $t);
 }
 
-/** Label tingkat kedekatan berdasarkan nilai afeksi 0-100. */
 function tingkat_afeksi(int $n): string
 {
     if ($n < 10) return 'Asing';
@@ -108,7 +92,6 @@ function tingkat_afeksi(int $n): string
     return 'Spesial';
 }
 
-/** Batasi angka ke rentang tertentu. */
 function clamp_int($v, int $min, int $max): int
 {
     return max($min, min($max, (int)$v));

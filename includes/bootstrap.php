@@ -1,8 +1,5 @@
 <?php
-/**
- * Dimuat di awal setiap halaman: konfigurasi, session, fungsi bantu, database.
- */
-require_once __DIR__ . '/../config.php';
+require_once __DIR__ . '/../config/config.php';
 
 if (session_status() === PHP_SESSION_NONE) {
     session_set_cookie_params([
@@ -17,5 +14,7 @@ if (session_status() === PHP_SESSION_NONE) {
 
 require_once __DIR__ . '/helpers.php';
 require_once __DIR__ . '/db.php';
+require_once __DIR__ . '/cerita.php';
 require_once __DIR__ . '/game.php';
+require_once __DIR__ . '/aset.php';
 require_once __DIR__ . '/auth.php';

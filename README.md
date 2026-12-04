@@ -1,7 +1,7 @@
 # Yuki no Oto: Visual Novel Berbasis Web (PHP + MySQL)
 
 Aplikasi web untuk tugas "web app dengan CRUD + login + tampilan menarik". Temanya visual novel musim dingin
-(salju, ruang musik, suasana melankolis). **Seluruh teks cerita masih placeholder** dan bisa diganti di satu file
+(salju, ruang musik, suasana melankolis). Seluruh cerita ada di satu file (`data/story.json`) dan bisa diganti
 tanpa menyentuh kode lain.
 
 ## Kesesuaian dengan ketentuan tugas
@@ -19,7 +19,7 @@ tanpa menyentuh kode lain.
 | Modul | File | Create | Read | Update | Delete |
 |---|---|---|---|---|---|
 | Savedata | `savedata.php` (+ tombol Simpan di game lewat `api/game.php`) | buat slot baru | daftar kartu slot | ubah label/catatan/bab, timpa dari game | hapus slot |
-| Afeksi | `afeksi.php` | tambah data kedekatan karakter | daftar + bar + tingkatan | ubah nilai 0-100 dan catatan | hapus data |
+| Afeksi | `afeksi.php` | tambah data kedekatan karakter (mulai dari 0) | daftar + bar + tingkatan | ubah catatan (nilai hanya berubah lewat cerita) | hapus data (nilai kembali 0) |
 | Konfigurasi | `konfigurasi.php` | buat preset | daftar preset | ubah preset, aktifkan | hapus preset |
 
 Ketiganya saling terhubung dengan permainan: pilihan di cerita mengubah tabel **afeksi**, tombol Simpan membuat/menimpa
@@ -48,19 +48,29 @@ yuki-vn/
 ├── install.php           pembuat database dan akun demo
 ├── database.sql          skema MySQL
 ├── login.php register.php logout.php
-├── index.php             beranda / menu
+├── index.php             menu utama (judul + tombol kiri, ilustrasi kanan)
 ├── play.php              layar permainan
 ├── savedata.php afeksi.php konfigurasi.php     tiga CRUD
 ├── api/game.php          endpoint JSON untuk simpan, afeksi, ganti preset
-├── data/story.php        CERITA (placeholder, ganti di sini)
-├── includes/             db, auth, helpers, header/footer, skema
+├── data/story.json       CERITA (tulis ceritamu di sini)
+├── cek-cerita.php        pemeriksa cerita (id salah, file aset belum ada, dst)
+├── PANDUAN-CERITA.txt    panduan lengkap format cerita
+├── CATATAN-KODE.txt      semua komentar kode (dipindahkan dari file kode)
+├── includes/             db, auth, helpers, header/footer, skema, cerita.php (pembaca story.json)
 └── assets/
     ├── css/style.css     seluruh tampilan + tiga tema
+    ├── img/sprite/       sprite karakter (taruh + rename, lihat README.txt di dalamnya)
+    ├── img/cg/           CG / latar / ilustrasi menu
+    ├── img/splash/       gambar splash screen bab
+    ├── audio/bgm/        musik latar
     └── js/
         ├── app.js        salju, toast, dialog konfirmasi, navigasi tombol
         ├── vn.js         mesin visual novel
-        ├── art.js        latar dan karakter SVG bawaan
+        ├── cg.js         latar / CG (file di assets/img/cg)
+        ├── sprite.js     sprite karakter (file di assets/img/sprite)
+        ├── bgm.js        musik latar (file di assets/audio/bgm)
         ├── konfigurasi.js pratinjau di halaman Konfigurasi
+        ├── menu.js       ilustrasi sisi kanan menu utama (index.php)
         └── sakuga/       komponen UI (lihat Lisensi)
 ```
 
@@ -78,29 +88,53 @@ sehingga data antar pemain terpisah.
 
 ## Mengganti cerita
 
-Buka `data/story.php`. Di dalamnya ada petunjuk lengkap format baris (latar, karakter tampil, dialog, pilihan,
-perubahan afeksi, percabangan, ending). Ringkasnya:
+Cerita ditulis dalam **format JSON** di `data/story.json` (panduan lengkap: `PANDUAN-CERITA.txt`). Komentar `//` dan koma
+di akhir daftar boleh dipakai; kunci berawalan `_` diabaikan (untuk catatan/draf). Ringkasnya:
 
-```php
-'bab1' => [
-    'bab'    => 'Bab 1 · Judul Bab',      // muncul sebagai kartu judul
-    'lanjut' => 'bab2',                   // adegan sesudah baris terakhir
-    'baris'  => [
-        ['bg' => 'ruang-musik', 'tampil' => ['a' => 'senang'], 'siapa' => 'a', 'teks' => 'Halo, {nama}!'],
-        ['pilihan' => [
-            ['teks' => 'Pilihan 1', 'afeksi' => ['a' => 5], 'ke' => 'bab1_x'],
-            ['teks' => 'Pilihan 2', 'afeksi' => ['b' => 5], 'ke' => 'bab1_y'],
-        ]],
-    ],
-],
+```json
+"bab1": {
+  "bab": { "judul": "Bab 1 · Ruang Musik", "label": "Chapter 1", "splash": "bab1", "bgm": "salju-turun" },
+  "lanjut": "bab2",
+  "baris": [
+    { "bg": "ruang-musik", "tampil": { "a": "senang" }, "siapa": "a", "teks": "Halo, {nama}!" },
+    "Narasi tanpa pembicara ditulis sebagai teks biasa.",
+    "a(malu): Dialog singkat: id karakter, ekspresi, titik dua, teks.",
+    { "cg": "cg-pelukan", "teks": "CG kejadian tampil di atas sprite." },
+    { "cg": null, "pilihan": [
+      { "teks": "Pilihan 1", "afeksi": { "a": 5 }, "ke": "bab1_x" },
+      { "teks": "Pilihan 2", "afeksi": { "b": 5 }, "ke": "bab1_y" }
+    ] }
+  ]
+}
 ```
 
-- Nama dan warna karakter: bagian `'karakter'`. Judul aplikasi: `APP_NAME` di `config.php`.
-- Gambar karakter sendiri: isi `'img' => 'assets/img/nama.png'` (kalau `null`, dipakai ilustrasi SVG bawaan).
-- Daftar bab untuk halaman Savedata: bagian `'daftar_bab'`.
-- Kalau ada id adegan yang salah ketik, game menampilkan pesan kesalahan di kotak teks.
+- Nama dan warna karakter: bagian `"karakter"`. Judul aplikasi: `APP_NAME` di `config.php`.
+- Sprite, CG, BGM, dan splash bab: lihat bagian **Mengganti sprite, CG, BGM, dan splash** di bawah (taruh file, beri nama).
+- Daftar bab untuk halaman Savedata dibuat otomatis dari adegan yang punya `"bab"` (atau tulis sendiri di `"daftar_bab"`).
+- **`cek-cerita.php`** (buka lewat alamat langsung, perlu login) memeriksa id adegan yang salah, karakter yang belum
+  didaftarkan, file gambar/musik yang belum ditaruh, dan adegan yang tidak pernah tercapai. Kalau penulisan JSON-nya salah,
+  game menampilkan nomor baris yang bermasalah.
 
 Latar bawaan: `sekolah-salju`, `ruang-musik`, `jalan-malam`, `atap-salju`, `hitam`. Ekspresi: `biasa`, `senang`, `sedih`, `kaget`, `malu`.
+
+## Mengganti sprite, CG, BGM, dan splash
+
+Tidak perlu mengubah kode: taruh file di folder yang sesuai dan beri nama sesuai aturan. File yang ada dipindai otomatis
+(`includes/aset.php`). Refresh halaman setelah menaruh file. Sprite atau gambar yang namanya tidak ditemukan tidak
+ditampilkan (peringatannya muncul di console browser dan di `cek-cerita.php`).
+
+| Jenis | Folder | Nama file | Dipakai lewat |
+|---|---|---|---|
+| Sprite karakter | `assets/img/sprite/` | `<id>_<ekspresi>.png`, mis. `a_senang.png`; `a.png` = semua ekspresi | `"tampil"`, `"siapa"` + `"ekspresi"`, atau `"a(senang): teks"` |
+| Latar | `assets/img/cg/` | `<nama>.jpg`, mis. `ruang-musik.jpg` | `"bg": "nama"` (di belakang sprite) |
+| CG kejadian | `assets/img/cg/` | `<nama>.jpg`, mis. `cg-pelukan.jpg` | `"cg": "nama"` (di atas sprite), `"cg": null` menutup |
+| Ilustrasi menu | `assets/img/cg/` | `menu.jpg` | otomatis di `index.php` |
+| BGM | `assets/audio/bgm/` | `<nama>.mp3` (juga ogg, wav, m4a) | `"bgm": "nama"` memutar, `"bgm": "stop"` menghentikan |
+| Splash bab | `assets/img/splash/` | `<nama>.jpg`, mis. `bab1.jpg` | `"bab": { "judul": "...", "splash": "bab1" }` |
+
+`<id>` = kunci karakter di `data/story.json` (`a`, `b`, `c`); ekspresi: `biasa`, `senang`, `sedih`, `kaget`, `malu`.
+BGM berulang terus, pindah lagu dengan crossfade, volumenya mengikuti preset Konfigurasi, dan ikut tersimpan di savedata.
+Browser baru mengizinkan suara setelah pemain klik atau menekan tombol, jadi lagu pertama mulai pada interaksi pertama.
 
 ## Keamanan yang diterapkan
 

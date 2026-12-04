@@ -1,0 +1,145 @@
+{
+  "judul": "Yuki no Oto",
+  "mulai": "prolog",
+
+  "karakter": {
+    "a": {
+      "nama": "Karakter A", "inisial": "A", "warna": "#e58aa8", "posisi": "kiri",
+      "deskripsi": "Deskripsi singkat Karakter A."
+    },
+    "b": {
+      "nama": "Karakter B", "inisial": "B", "warna": "#6fa8e8", "posisi": "kanan",
+      "deskripsi": "Deskripsi singkat Karakter B."
+    },
+    "c": {
+      "nama": "Karakter C", "inisial": "C", "warna": "#e8b45f", "posisi": "tengah",
+      "deskripsi": "Deskripsi singkat Karakter C."
+    }
+  },
+
+  "adegan": {
+
+    "prolog": {
+      "bab": {
+        "judul": "Prolog",
+        "label": "Yuki no Oto",
+        "durasi": 2500
+      },
+      "lanjut": "bab1",
+      "baris": [
+        { "bg": "sekolah-salju", "teks": "Salju pertama turun sore itu, menutupi halaman sekolah dengan warna putih yang sunyi." },
+        "Halo, {nama}. Semua teks ini hanya contoh. Ganti dengan ceritamu di file data/story.json.",
+        { "siapa": "a", "tampil": { "a": "biasa" }, "teks": "Ini contoh dialog Karakter A. Nama pembicara tampil di kotak kecil di atas teks." },
+        "a(senang): Ekspresi bisa diganti: biasa, senang, sedih, kaget, atau malu.",
+        { "pilihan": [
+          { "teks": "Menyapa Karakter A yang berdiri sendirian.", "afeksi": { "a": 5 }, "ke": "prolog_x" },
+          { "teks": "Berjalan menuju ruang musik.",               "afeksi": { "b": 5 }, "ke": "prolog_y" },
+          { "teks": "Memandangi salju dari jendela.",             "afeksi": { "c": 5 }, "ke": "prolog_z" }
+        ] }
+      ]
+    },
+    "prolog_x": {
+      "lanjut": "bab1",
+      "baris": [
+        "a(senang): Jalur A: Karakter A tersenyum. Karakter A Afeksi+"
+      ]
+    },
+    "prolog_y": {
+      "lanjut": "bab1",
+      "baris": [
+        "b(biasa): Jalur B: Karakter B menoleh sekilas. Karakter B Afeksi+"
+      ]
+    },
+    "prolog_z": {
+      "lanjut": "bab1",
+      "baris": [
+        "c(sedih): Jalur C: Karakter C ikut memandang salju. Karakter C Afeksi+"
+      ]
+    },
+
+    "bab1": {
+      "bab": "Bab 1 · Ruang Musik",
+      "baris": [
+        { "bg": "ruang-musik", "tampil": { "a": null, "b": null, "c": null }, "teks": "Suara piano samar terdengar dari ruang musik di ujung lorong." },
+        { "siapa": "b", "tampil": { "b": "biasa" }, "teks": "Karakter B menoleh. \"Oh, kamu rupanya.\"" },
+        "b(malu): \"Jangan bilang siapa-siapa kalau aku latihan di sini.\"",
+        { "pilihan": [
+          { "teks": "Janji akan merahasiakannya.",  "afeksi": { "b": 8 },         "ke": "bab1_x" },
+          { "teks": "Minta dimainkan satu lagu.",   "afeksi": { "b": 4, "c": 2 }, "flag": { "minta_lagu": true }, "ke": "bab1_x" },
+          { "teks": "Pergi tanpa berkata apa-apa.", "afeksi": { "a": 3 },         "ke": "bab1_y" }
+        ] }
+      ]
+    },
+    "bab1_x": {
+      "lanjut": "bab2",
+      "baris": [
+        "b(senang): Jalur A: Karakter B tersenyum. Teks ini muncul kalau kamu memilih pilihan 1 atau 2.",
+        { "tampil": { "b": null }, "teks": "Lagu itu bergema pelan sampai jendela mulai berembun." }
+      ]
+    },
+    "bab1_y": {
+      "lanjut": "bab2",
+      "baris": [
+        { "tampil": { "b": null }, "teks": "Jalur B: kamu meninggalkan ruang musik. Di lorong, seseorang sudah menunggu." },
+        { "siapa": "a", "tampil": { "a": "kaget" }, "teks": "\"Eh! Sudah lama di situ?\"" }
+      ]
+    },
+
+    "bab2": {
+      "bab": "Bab 2 · Jalan Pulang",
+      "baris": [
+        { "bg": "jalan-malam", "tampil": { "a": null, "b": null }, "teks": "Lampu jalan menyala satu per satu. Napasmu berubah menjadi uap putih." },
+        { "siapa": "c", "tampil": { "c": "senang" }, "teks": "\"Pulang bareng? Aku bawa dua payung. Eh, satu saja ternyata.\"" },
+        { "pilihan": [
+          { "teks": "Berbagi payung dengan Karakter C.",     "afeksi": { "c": 10 },         "ke": "bab2_x" },
+          { "teks": "Menolak dengan sopan.",                 "afeksi": { "a": 5 },          "ke": "bab2_y" },
+          { "teks": "Ajak Karakter B yang kebetulan lewat.", "afeksi": { "b": 6, "c": -2 }, "ke": "bab2_z" }
+        ] }
+      ]
+    },
+    "bab2_x": {
+      "lanjut": "bab3",
+      "baris": [
+        "c(senang): Jalur A: Karakter C tersenyum. Karakter C Afeksi++"
+      ]
+    },
+    "bab2_y": {
+      "lanjut": "bab3",
+      "baris": [
+        "c(senang): Jalur B: Karakter B tersenyum. Karakter B Afeksi+"
+      ]
+    },
+    "bab2_z": {
+      "lanjut": "bab3",
+      "baris": [
+        "c(sedih): Jalur C: Karakter B Afeksi+ Karakter C Afeksi--"
+      ]
+    },
+
+    "bab3": {
+      "bab": "Bab 3 · Penentuan Ending",
+      "baris": [
+        { "bg": "atap-salju", "tampil": { "c": null }, "teks": "Malam festival. Dari atap, lampu-lampu kota tampak seperti bintang yang jatuh." },
+        "Ending ditentukan otomatis dari nilai afeksi tertinggi (lihat halaman Afeksi).",
+        { "cek_afeksi": { "a": "akhir_a", "b": "akhir_b", "c": "akhir_c", "default": "akhir_netral" } }
+      ]
+    },
+
+    "akhir_a": { "baris": [
+      { "siapa": "a", "tampil": { "a": "malu" }, "teks": "Teks ending Karakter A." },
+      { "akhir": "Ending A" }
+    ] },
+    "akhir_b": { "baris": [
+      { "siapa": "b", "tampil": { "b": "malu" }, "teks": "Teks ending Karakter B." },
+      { "akhir": "Ending B" }
+    ] },
+    "akhir_c": { "baris": [
+      { "siapa": "c", "tampil": { "c": "malu" }, "teks": "Teks ending Karakter C." },
+      { "akhir": "Ending C" }
+    ] },
+    "akhir_netral": { "baris": [
+      { "bg": "hitam", "teks": "Ending netral: tidak ada yang cukup dekat denganmu." },
+      { "akhir": "Ending Netral" }
+    ] }
+  }
+}

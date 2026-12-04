@@ -1,11 +1,5 @@
 <?php
-/**
- * Layar permainan. Mode:
- *   play.php?baru=1    cerita baru (afeksi direset)
- *   play.php?lanjut=1  lanjut dari savedata terbaru
- *   play.php?slot=ID   muat savedata tertentu
- */
-require_once __DIR__ . '/includes/bootstrap.php';
+require_once __DIR__ . '/../includes/bootstrap.php';
 $user = require_login();
 $uid  = (int)$user['id'];
 $story = story();
@@ -17,7 +11,7 @@ if (isset($_GET['slot'])) {
     $row = one('SELECT * FROM savedata WHERE id = ? AND user_id = ?', [(int)$_GET['slot'], $uid]);
     if (!$row) {
         flash('error', 'Savedata tidak ditemukan.');
-        redirect('savedata.php');
+        redirect('crud/savedata.php');
     }
 } elseif (isset($_GET['lanjut'])) {
     $row = one('SELECT * FROM savedata WHERE user_id = ? ORDER BY updated_at DESC, id DESC LIMIT 1', [$uid]);
@@ -33,44 +27,56 @@ if (isset($_GET['slot'])) {
 
 if ($row) {
     if (!isset($story['adegan'][$row['adegan']])) {
-        flash('error', 'Savedata itu merujuk adegan "' . $row['adegan'] . '" yang tidak ada lagi di data/story.php.');
-        redirect('savedata.php');
+        flash('error', 'Savedata itu merujuk adegan "' . $row['adegan'] . '" yang tidak ada lagi di data/story.json.');
+        redirect('crud/savedata.php');
     }
     $snap = json_decode((string)$row['snapshot'], true);
     $snap = is_array($snap) ? $snap : [];
     if (isset($snap['afeksi']) && is_array($snap['afeksi'])) {
-        afeksi_simpan_map($uid, $snap['afeksi']);       // memuat savedata = mengembalikan afeksi ke kondisi saat itu
+        afeksi_simpan_map($uid, $snap['afeksi']);
     }
-    $init = ['scene' => $row['adegan'], 'idx' => (int)$row['baris'], 'snapshot' => $snap, 'slotId' => (int)$row['id'], 'label' => $row['label']];
+    $init = [
+        'scene'    => $row['adegan'],
+        'idx'      => (int)$row['baris'],
+        'snapshot' => $snap,
+        'slotId'   => (int)$row['id'],
+        'label'    => $row['label'],
+    ];
 }
 
 $cfg     = config_aktif($uid);
 $presets = all('SELECT id, nama FROM konfigurasi WHERE user_id = ? ORDER BY id', [$uid]);
 
 $vn = [
-    'api'     => url('api/game.php'),
-    'csrf'    => csrf_token(),
-    'base'    => BASE_URL,
-    'urls'    => ['beranda' => url('index.php'), 'savedata' => url('savedata.php'), 'baru' => url('play.php?baru=1')],
-    'player'  => $user['nama_tampilan'],
-    'story'   => ['mulai' => $story['mulai'], 'karakter' => $story['karakter'], 'adegan' => $story['adegan']],
-    'afeksi'  => afeksi_map($uid),
-    'cfg'     => $cfg,
-    'presets' => $presets,
+    'api'      => url('api/game.php'),
+    'csrf'     => csrf_token(),
+    'base'     => BASE_URL,
+    'urls'     => [
+        'beranda'  => url('index.php'),
+        'savedata' => url('crud/savedata.php'),
+        'baru'     => url('vn/play.php?baru=1'),
+    ],
+    'player'   => $user['nama_tampilan'],
+    'story'    => ['mulai' => $story['mulai'], 'karakter' => $story['karakter'], 'adegan' => $story['adegan']],
+    'afeksi'   => afeksi_map($uid),
+    'cfg'      => $cfg,
+    'aset'     => aset_manifest(),
+    'presets'  => $presets,
     'temaList' => TEMA_LIST,
-    'init'    => $init,
+    'init'     => $init,
 ];
 
 $judul   = 'Bermain';
 $layout  = 'game';
-$head_js = ['assets/js/art.js', 'assets/js/vn.js'];
-require __DIR__ . '/includes/header.php';
+$head_js = ['assets/js/cg.js', 'assets/js/sprite.js', 'assets/js/bgm.js', 'assets/js/vn.js'];
+require __DIR__ . '/../includes/header.php';
 ?>
 <div id="stage" class="stage">
     <div id="bg" class="bg"></div>
     <canvas id="snow" aria-hidden="true"></canvas>
     <div id="vignette" aria-hidden="true"></div>
     <div id="chars" class="chars"></div>
+    <div id="cg" class="cg-layer" aria-hidden="true"></div>
 
     <div id="hud" class="hud no-advance" aria-live="polite">
         <div id="hud-bab" class="hud-bab"></div>
@@ -94,7 +100,10 @@ require __DIR__ . '/includes/header.php';
 
     <div id="choices" class="choices no-advance" hidden></div>
 
-    <div id="chapter" class="chapter" hidden><span id="chapter-label">Bab</span><strong id="chapter-title"></strong></div>
+    <div id="chapter" class="chapter" hidden>
+        <div id="chapter-art" class="chapter-art" aria-hidden="true"></div>
+        <div class="chapter-text"><span id="chapter-label">Bab</span><strong id="chapter-title"></strong></div>
+    </div>
 
     <div id="ending" class="ending no-advance" hidden>
         <div class="ending-card glass">
@@ -102,14 +111,13 @@ require __DIR__ . '/includes/header.php';
             <h2 id="ending-title" class="title small"></h2>
             <div id="ending-afeksi"></div>
             <div class="form-actions center">
-                <sakuga-button data-href="<?= e(url('play.php?baru=1')) ?>">Main Lagi</sakuga-button>
+                <sakuga-button data-href="<?= e(url('vn/play.php?baru=1')) ?>">Main Lagi</sakuga-button>
                 <sakuga-button variant="secondary" data-href="<?= e(url('index.php')) ?>">Ke Beranda</sakuga-button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Modal: simpan -->
 <div id="modal-save" class="modal no-advance" hidden>
     <div class="modal-card glass">
         <h2 class="card-title">Simpan permainan</h2>
@@ -124,7 +132,6 @@ require __DIR__ . '/includes/header.php';
     </div>
 </div>
 
-<!-- Modal: log -->
 <div id="modal-log" class="modal no-advance" hidden>
     <div class="modal-card glass">
         <h2 class="card-title">Riwayat teks</h2>
@@ -133,7 +140,6 @@ require __DIR__ . '/includes/header.php';
     </div>
 </div>
 
-<!-- Modal: menu -->
 <div id="modal-menu" class="modal no-advance" hidden>
     <div class="modal-card glass">
         <h2 class="card-title">Menu</h2>
@@ -149,11 +155,11 @@ require __DIR__ . '/includes/header.php';
         <div class="menu-stack">
             <sakuga-button data-close>Lanjutkan</sakuga-button>
             <sakuga-button variant="secondary" id="menu-save">Simpan</sakuga-button>
-            <sakuga-button variant="secondary" data-href="<?= e(url('savedata.php')) ?>" data-confirm="Keluar ke halaman Savedata? Progres yang belum disimpan akan hilang.">Savedata</sakuga-button>
+            <sakuga-button variant="secondary" data-href="<?= e(url('crud/savedata.php')) ?>" data-confirm="Keluar ke halaman Savedata? Progres yang belum disimpan akan hilang.">Savedata</sakuga-button>
             <sakuga-button variant="secondary" data-href="<?= e(url('index.php')) ?>" data-confirm="Kembali ke beranda? Progres yang belum disimpan akan hilang.">Ke Beranda</sakuga-button>
         </div>
     </div>
 </div>
 
 <script>window.VN = <?= json_encode($vn, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?>;</script>
-<?php require __DIR__ . '/includes/footer.php'; ?>
+<?php require __DIR__ . '/../includes/footer.php'; ?>
