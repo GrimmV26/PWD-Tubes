@@ -1,5 +1,10 @@
 # Yuki no Oto: Visual Novel Berbasis Web (PHP + MySQL)
 
+## Anggota
+- M Arga Pratama Raksajiwa (5520125070)
+- Muhamad Daffa Ighnan Fauzan (5520125075)
+- Muhammad Emir Ibrahim (5520125078)
+
 Aplikasi web untuk tugas "web app dengan CRUD + login + tampilan menarik". Temanya visual novel musim dingin
 (salju, ruang musik, suasana melankolis). Seluruh cerita ada di satu file (`data/story.json`) dan bisa diganti
 tanpa menyentuh kode lain.
