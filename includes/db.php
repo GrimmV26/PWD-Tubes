@@ -1,7 +1,6 @@
 <?php
 
-function db(): PDO
-{
+function db(): PDO{
     static $pdo = null;
     if ($pdo instanceof PDO) {
         return $pdo;
@@ -26,31 +25,26 @@ function db(): PDO
     return $pdo;
 }
 
-function q(string $sql, array $params = []): PDOStatement
-{
+function q(string $sql, array $params = []): PDOStatement{
     $st = db()->prepare($sql);
     $st->execute($params);
     return $st;
 }
 
-function all(string $sql, array $params = []): array
-{
+function all(string $sql, array $params = []): array{
     return q($sql, $params)->fetchAll();
 }
 
-function one(string $sql, array $params = []): ?array
-{
+function one(string $sql, array $params = []): ?array{
     $row = q($sql, $params)->fetch();
     return $row ?: null;
 }
 
-function val(string $sql, array $params = [])
-{
+function val(string $sql, array $params = []){
     return q($sql, $params)->fetchColumn();
 }
 
-function db_error_page(string $detail): void
-{
+function db_error_page(string $detail): void{
     http_response_code(500);
     echo '<!doctype html><meta charset="utf-8"><title>Database belum siap</title>'
        . '<body style="font-family:system-ui;background:#0f1b33;color:#e8f0ff;display:grid;place-items:center;min-height:100vh;margin:0">'

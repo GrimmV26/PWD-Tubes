@@ -1437,7 +1437,7 @@ body.layout-game {
 .menu-omori .title {
   margin: 0;
   font-size: clamp(44px, 6.2vw, 92px);
-  transform: rotate(-2deg);
+  /* transform: rotate(-2deg); */
   transform-origin: left center;
 }
 

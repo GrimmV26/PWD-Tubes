@@ -103,7 +103,6 @@ require __DIR__ . '/../includes/header.php';
 ?>
 <div class="page-head">
     <div>
-        <p class="eyebrow">CRUD 1 · Savedata</p>
         <h1 class="h1">Savedata</h1>
         <p class="muted">Slot simpanan ceritamu. Simpan dari dalam permainan, atau buat slot di awal bab lewat form ini.</p>
     </div>

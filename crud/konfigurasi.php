@@ -139,7 +139,6 @@ require __DIR__ . '/../includes/header.php';
 ?>
 <div class="page-head">
     <div>
-        <p class="eyebrow">CRUD 3 · Konfigurasi</p>
         <h1 class="h1">Konfigurasi</h1>
         <p class="muted">Simpan beberapa preset (kecepatan teks, ukuran huruf, volume, tema) lalu aktifkan yang kamu suka.</p>
     </div>

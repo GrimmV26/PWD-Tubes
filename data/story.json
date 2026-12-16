@@ -1,145 +1,489 @@
 {
-  "judul": "Yuki no Oto",
+  "judul": "SnowFall: Gema Musim Dingin",
   "mulai": "prolog",
 
   "karakter": {
     "a": {
-      "nama": "Karakter A", "inisial": "A", "warna": "#e58aa8", "posisi": "kiri",
-      "deskripsi": "Deskripsi singkat Karakter A."
+      "nama": "Sera Ogino",
+      "inisial": "S",
+      "warna": "#e58aa8",
+      "posisi": "kiri",
+      "deskripsi": "Siswi populer berambut twintail cokelat dengan senyum hangat yang selalu menyatukan semua orang. Di balik sikap cerianya, ia diam-diam takut kesepian dan takut kehilangan kenangan musim dingin bersama orang yang ia sayangi."
     },
     "b": {
-      "nama": "Karakter B", "inisial": "B", "warna": "#6fa8e8", "posisi": "kanan",
-      "deskripsi": "Deskripsi singkat Karakter B."
+      "nama": "Kazuha Touyama",
+      "inisial": "K",
+      "warna": "#6fa8e8",
+      "posisi": "kanan",
+      "deskripsi": "Pianis berbakat berambut hitam panjang yang dingin, ketus, dan lebih suka menyendiri di ruang musik lama. Sulit jujur dengan kata-kata, tetapi seluruh perasaannya selalu terdengar jelas lewat setiap tuts piano yang ia tekan."
     },
     "c": {
-      "nama": "Karakter C", "inisial": "C", "warna": "#e8b45f", "posisi": "tengah",
-      "deskripsi": "Deskripsi singkat Karakter C."
+      "nama": "Chiharu Sugimoto",
+      "inisial": "C",
+      "warna": "#e8b45f",
+      "posisi": "tengah",
+      "deskripsi": "Adik kelas bersemangat dengan syal kotak-kotak yang selalu mengurus logistik festival sekolah. Tegas, jujur, dan gemar mengomel saat orang lain bersikap plin-plan, meski diam-diam memendam perasaan yang tak pernah ia tuntut balas."
     }
   },
 
   "adegan": {
-
     "prolog": {
       "bab": {
-        "judul": "Prolog",
+        "judul": "Prolog · Salju Pertama",
         "label": "Yuki no Oto",
         "durasi": 2500
       },
-      "lanjut": "bab1",
       "baris": [
-        { "bg": "sekolah-salju", "teks": "Salju pertama turun sore itu, menutupi halaman sekolah dengan warna putih yang sunyi." },
-        "Halo, {nama}. Semua teks ini hanya contoh. Ganti dengan ceritamu di file data/story.json.",
-        { "siapa": "a", "tampil": { "a": "biasa" }, "teks": "Ini contoh dialog Karakter A. Nama pembicara tampil di kotak kecil di atas teks." },
-        "a(senang): Ekspresi bisa diganti: biasa, senang, sedih, kaget, atau malu.",
+        { "bg": "sekolah-salju", "tampil": { "a": null, "b": null, "c": null }, "teks": "Desember selalu datang lebih cepat dari yang kubayangkan. Sore itu, butiran salju pertama jatuh perlahan di halaman SMA Hoshigaoka." },
+        "Udara dingin menusuk ujung jari, mengubah setiap hela napas menjadi uap putih yang langsung buyar tertiup angin.",
+        "Di papan pengumuman dekat gerbang, poster Festival Musim Dingin berkibar pelan—pengingat bahwa tinggal tiga minggu lagi sebelum panggung penutup semester dimulai.",
+        "Sebagai penanggung jawab acara sekaligus gitaris yang bahkan belum punya anggota band lengkap, kepalaku sudah penuh dengan daftar masalah yang belum selesai.",
+        { "siapa": "a", "tampil": { "a": "senang" }, "teks": "\"{nama}! Masih berdiri melamun di tengah salju? Nanti kamu masuk angin sebelum festivalnya dimulai, lho.\"" },
+        "Suara lembut itu memanggil dari dekat gerbang. Sera Ogino berdiri sambil merapatkan kardigan putihnya, kedua pita di rambutnya sedikit berembun.",
+        "Di sekolah, semua orang mengenal Sera—vokalis utama klub paduan suara yang selalu ramah, selalu dikelilingi teman, dan selalu tampak bersinar tanpa celah.",
+        "a(biasa): \"Lihat deh, salju pertamanya turun tepat saat bel pulang. Katanya, orang yang melihat salju pertama bersama seseorang akan terus teringat musim dingin itu.\"",
+        "a(malu): \"Eh—maksudku, bersama teman-teman! Yah, semoga saja tahun ini kita punya sesuatu yang pantas diingat sebelum liburan.\"",
+        "Belum sempat aku menjawab, langkah kaki yang tergesa terdengar dari arah lobi sekolah.",
+        { "siapa": "b", "tampil": { "b": "biasa" }, "teks": "Kazuha Touyama berjalan melewati kami tanpa menoleh sedikit pun. Rambut hitam panjangnya berkibar tipis, tas partiturnya menggantung berat di bahu." },
+        "b(biasa): \"...Menghalangi jalan.\"",
+        "Hanya dua kata dingin itu yang keluar sebelum ia berbelok menuju tangga gedung lama—tempat ruang musik tua yang jarang dipakai berada.",
+        "a(sedih): \"Kazuha masih saja suka menghindar, ya... Padahal permainan pianonya waktu upacara semester lalu luar biasa sekali.\"",
+        { "siapa": "c", "tampil": { "c": "kaget" }, "teks": "\"Kak {nama}! Akhirnya ketemu juga! Aku mencarimu dari ruang OSIS sampai lapangan, tahu!\"" },
+        "Chiharu Sugimoto berlari kecil menghampiri sambil memeluk setumpuk map proposal, syal kotak-kotaknya hampir melorot karena terburu-buru.",
+        "c(biasa): \"Daftar pengisi acara harus dikunci minggu ini. Jangan bilang Kakak masih belum dapat pianis dan vokalis buat slot terakhir!\"" ,
+        "Di hadapanku, tiga orang dengan dunia yang sama sekali berbeda berdiri di bawah salju yang mulai turun lebih rapat.",
         { "pilihan": [
-          { "teks": "Menyapa Karakter A yang berdiri sendirian.", "afeksi": { "a": 5 }, "ke": "prolog_x" },
-          { "teks": "Berjalan menuju ruang musik.",               "afeksi": { "b": 5 }, "ke": "prolog_y" },
-          { "teks": "Memandangi salju dari jendela.",             "afeksi": { "c": 5 }, "ke": "prolog_z" }
+          { "teks": "Menunggu sebentar di gerbang untuk mengobrol lebih lama dengan Sera.", "afeksi": { "a": 10 }, "ke": "prolog_a" },
+          { "teks": "Menyusul Kazuha ke gedung lama setelah meminta Chiharu menunggu sebentar.", "afeksi": { "b": 10 }, "ke": "prolog_b" },
+          { "teks": "Membantu Chiharu membawa map festival yang hampir jatuh.", "afeksi": { "c": 10 }, "ke": "prolog_c" }
         ] }
       ]
     },
-    "prolog_x": {
+
+    "prolog_a": {
       "lanjut": "bab1",
       "baris": [
-        "a(senang): Jalur A: Karakter A tersenyum. Karakter A Afeksi+"
+        { "tampil": { "b": null, "c": null }, "teks": "Chiharu menghela napas panjang lalu pamit duluan ke ruang panitia setelah mengingatkanku soal tenggat waktu. Tinggal aku dan Sera di bawah rintik salju." },
+        "a(senang): \"Syukurlah kamu belum langsung pergi. Rasanya sudah lama sekali sejak kita bisa bicara berdua tanpa dikelilingi anak-anak kelas.\"",
+        "Sera menengadahkan telapak tangannya, menangkap satu keping salju yang langsung mencair menyentuh kulitnya yang memerah karena dingin.",
+        "a(biasa): \"Jujur saja, {nama}... sejak awal semester aku selalu menunggu kamu mengajakku latihan bersama lagi, seperti saat acara musim gugur dulu.\"",
+        "Aku sedikit terkejut. Di luar sana, Sera punya ratusan teman yang bisa ia ajak bernyanyi kapan saja.",
+        "a(sedih): \"Di depan banyak orang, aku cuma menyanyi supaya suasana ramai. Tapi entah kenapa, saat ada gitar dan suaramu di belakangku... aku merasa benar-benar didengarkan.\"",
+        "Ia cepat-cepat tersenyum lagi, seolah takut kata-katanya barusan terdengar terlalu berat.",
+        "a(senang): \"Nah, ayo ke ruang musik! Kalau kita benar-benar mau membentuk tim untuk festival, kita butuh satu suara lagi yang bisa menahan semuanya.\"",
+        "Kami berjalan berdampingan masuk ke gedung sekolah, sementara senyumnya yang hangat menyisakan sedikit rasa cemas yang sulit kujelaskan."
       ]
     },
-    "prolog_y": {
+
+    "prolog_b": {
       "lanjut": "bab1",
       "baris": [
-        "b(biasa): Jalur B: Karakter B menoleh sekilas. Karakter B Afeksi+"
+        { "tampil": { "a": null, "c": null }, "teks": "Aku menitipkan pesan singkat pada Sera dan Chiharu, lalu melangkah cepat menyusuri lorong gedung lama yang sepi." },
+        "Semakin dekat ke lantai tiga, udara terasa makin sunyi—hanya suara langkah sepatuku dan gemerisik angin musim dingin di balik jendela kaca buram.",
+        "Kazuha berhenti di depan pintu ruang musik, jemarinya sempat membeku di gagang pintu saat menyadari aku mengikutinya.",
+        "b(kaget): \"Kenapa kamu mengikutiku? Kalau mau menagih formulir klub, aku sudah bilang tidak tertarik ikut acara ramai-ramai.\"",
+        "\"Bukan soal formulir,\" jawabku pelan. \"Aku cuma dengar kemarin kamu masih latihan sendirian sampai malam.\"",
+        "Tatapan biru gelap Kazuha menyipit. Selama beberapa detik ia tidak menjawab, hanya menatap ujung sepatunya sendiri.",
+        "b(biasa): \"...Aku tidak punya tempat lain yang cukup tenang selain di sini. Itu saja.\"",
+        "b(sedih): \"Di rumah terlalu bising oleh ekspektasi orang. Di kelas terlalu bising oleh basa-basi. Jangan ganggu aku kalau cuma mau mencari pengisi acara.\"",
+        "Meski kata-katanya tajam seperti es, ia tidak mengunci pintu di belakangnya—seolah membiarkanku masuk jika aku cukup keras kepala untuk tinggal."
       ]
     },
-    "prolog_z": {
+
+    "prolog_c": {
       "lanjut": "bab1",
       "baris": [
-        "c(sedih): Jalur C: Karakter C ikut memandang salju. Karakter C Afeksi+"
+        { "tampil": { "a": null, "b": null }, "teks": "Aku segera mengambil setengah tumpukan map dari tangan Chiharu sebelum kertas-kertas itu berhamburan ke salju yang mulai basah." },
+        "c(kaget): \"Eh—nggak usah semuanya juga, Kak! Nanti tangan Kakak kaku karena dingin, kan masih harus main gitar!\"" ,
+        "\"Justru karena kamu bawa segini banyak sambil pakai rok sekolah di tengah salju, aku nggak bisa diam saja,\" balasku sambil berjalan di sebelahnya." ,
+        "Chiharu membuang muka sedikit, pipinya memerah di balik kerah syal kotak-kotak yang ia tarik sampai menyentuh dagu." ,
+        "c(malu): \"A-aku sudah terbiasa kok. Lagipula, siapa lagi yang mau repot mengejar Kak {nama} kalau bukan aku?\"" ,
+        "c(biasa): \"Kak Sera terlalu sibuk menjaga perasaan semua orang, sedangkan Kak Kazuha... yah, Kakak tahu sendiri betapa sulitnya mendekati dia.\"" ,
+        "Ia melirikku dari samping dengan tatapan yang terasa jauh lebih dewasa daripada usianya." ,
+        "c(senang): \"Tapi kalau Kak {nama} memang serius ingin membuat panggung terbaik sebelum tahun berakhir, aku bakal bantu urus semuanya dari belakang layar.\"" ,
+        "Ucapan sederhana itu terasa hangat—seperti sekaleng kopi panas di tengah angin Desember."
       ]
     },
 
     "bab1": {
-      "bab": "Bab 1 · Ruang Musik",
+      "bab": {
+        "judul": "Bab 1 · Nada di Ruang Musik Lama",
+        "label": "Bagian Pertama",
+        "durasi": 2500
+      },
       "baris": [
-        { "bg": "ruang-musik", "tampil": { "a": null, "b": null, "c": null }, "teks": "Suara piano samar terdengar dari ruang musik di ujung lorong." },
-        { "siapa": "b", "tampil": { "b": "biasa" }, "teks": "Karakter B menoleh. \"Oh, kamu rupanya.\"" },
-        "b(malu): \"Jangan bilang siapa-siapa kalau aku latihan di sini.\"",
+        { "bg": "ruang-musik", "tampil": { "a": null, "b": null, "c": null }, "teks": "Sore berikutnya, ruang musik tua di ujung koridor kembali menjadi tempat yang tak seorang pun kunjungi—kecuali denting piano yang samar terdengar dari balik pintu kayu." },
+        "Ketika aku membuka pintu dengan tas gitar di punggung, cahaya senja musim dingin memantul di atas piano tegak yang catnya mulai memudar.",
+        { "siapa": "b", "tampil": { "b": "kaget" }, "teks": "Jari-jari Kazuha berhenti mendadak di atas tuts. Bahunya menegang, lalu ia cepat-cepat menutup buku partitur di hadapannya." },
+        "b(malu): \"Sudah kubilang jangan masuk tanpa mengetuk. Dan... jangan bilang siapa-siapa kalau aku masih sering latihan di ruangan ini.\"",
+        "\"Melodi barusan itu lagumu sendiri?\" tanyaku sambil meletakkan gitar di kursi terdekat. \"Bagian refreinnya terdengar seperti menunggu seseorang ikut masuk.\"",
+        "b(biasa): \"Bukan lagu siapa-siapa. Hanya iseng merapikan progresi akor yang gagal.\"",
+        "Sebelum aku sempat mencoba memetik gitar mengikuti akor yang kuingat, pintu ruang musik terbuka sekali lagi.",
+        { "siapa": "a", "tampil": { "a": "senang" }, "teks": "\"Maaf terlambat! Aku bawa cokelat panas untuk kalian berdua—wah, suasananya tenang sekali di sini.\"" },
+        "Sera meletakkan tiga gelas kertas hangat di meja guru. Matanya berbinar melihat gitarku dan piano Kazuha yang masih terbuka.",
+        "a(biasa): \"Tadi dari lorong aku sempat dengar permainan pianonya, Kazuha. Indah sekali... seperti suara salju yang jatuh di malam hari.\"",
+        "b(sedih): \"...Berhenti memujiku dengan kalimat manis begitu. Itu tidak ada hubungannya dengan kalian.\"",
+        "Aku mencoba memainkan progresi lambat di senar gitar—kasar dan belum seimbang. Tanpa sadar, Kazuha mendecak pelan lalu menekan satu tuts bass untuk membenarkan ketukanku.",
+        "Dalam sekejap, suara senar dan piano itu beradu lalu menyatu. Sera yang berdiri di dekat jendela menutup mata sebentar, lalu mulai bersenandung mengikuti alunan kami.",
+        "Untuk beberapa detik yang terasa abadi, dinginnya Desember di luar kaca seakan menghilang. Hanya ada suara gitar, piano, dan vokal yang saling mengisi dengan sempurna.",
+        { "siapa": "b", "tampil": { "b": "kaget" }, "teks": "Begitu nada terakhir memudar, Kazuha menarik tangannya seakan tersengat, napasnya sedikit memburu." },
+        "a(senang): \"Kalian dengar itu?! Kalau kita bertiga tampil di Festival Musim Dingin dengan lagu ini... pasti semua orang di sekolah akan terpukau!\"" ,
+        "Kazuha menatap tuts piano dengan rahang mengeras, sementara Sera memandangku penuh harap.",
         { "pilihan": [
-          { "teks": "Janji akan merahasiakannya.",  "afeksi": { "b": 8 },         "ke": "bab1_x" },
-          { "teks": "Minta dimainkan satu lagu.",   "afeksi": { "b": 4, "c": 2 }, "flag": { "minta_lagu": true }, "ke": "bab1_x" },
-          { "teks": "Pergi tanpa berkata apa-apa.", "afeksi": { "a": 3 },         "ke": "bab1_y" }
+          { "teks": "Mendukung penuh ide Sera dan memujinya bahwa suaranya adalah kunci lagu ini.", "afeksi": { "a": 12, "b": 2 }, "ke": "bab1_a" },
+          { "teks": "Berjanji merahasiakan tempat latihan Kazuha dan memintanya mengajari bagian piano dengan jujur.", "afeksi": { "b": 12 }, "ke": "bab1_b" },
+          { "teks": "Mengusulkan agar Chiharu membantu mengurus jadwal dan izin supaya Kazuha tidak terbebani panitia.", "afeksi": { "c": 12, "b": 4 }, "flag": { "chiharu_manajer": true }, "ke": "bab1_c" }
         ] }
       ]
     },
-    "bab1_x": {
+
+    "bab1_a": {
       "lanjut": "bab2",
       "baris": [
-        "b(senang): Jalur A: Karakter B tersenyum. Teks ini muncul kalau kamu memilih pilihan 1 atau 2.",
-        { "tampil": { "b": null }, "teks": "Lagu itu bergema pelan sampai jendela mulai berembun." }
+        "\"Suaramu menyatukan semuanya, Sera,\" kataku tulus. \"Tanpa vokalmu, gitar dan piano cuma terdengar seperti dua suara yang berjalan sendiri-sendiri.\"",
+        { "siapa": "a", "tampil": { "a": "malu" }, "teks": "Wajah Sera langsung merona. Ia memegang kedua pipinya dengan tangan yang masih hangat oleh gelas cokelat." },
+        "a(senang): \"Kalau {nama} sendiri yang bilang begitu... aku jadi tidak punya alasan untuk mundur, deh! Bagaimana, Kazuha? Mau bantu kami untuk satu panggung saja?\"",
+        "b(biasa): \"...Terserah. Tapi aku hanya ikut kalau kalian berlatih sesuai standarku. Aku benci tampil setengah-setengah.\"",
+        "Meski nadanya dingin, Kazuha kembali membuka buku partiturnya dan menuliskan beberapa catatan akor untukku—bahkan menyisakan ruang kosong di atas baris melodi vokal.",
+        "Sera melirikku sambil tersenyum penuh kemenangan. \"Mulai besok, tempat ini jadi markas kita bertiga, ya!\""
       ]
     },
-    "bab1_y": {
+
+    "bab1_b": {
       "lanjut": "bab2",
       "baris": [
-        { "tampil": { "b": null }, "teks": "Jalur B: kamu meninggalkan ruang musik. Di lorong, seseorang sudah menunggu." },
-        { "siapa": "a", "tampil": { "a": "kaget" }, "teks": "\"Eh! Sudah lama di situ?\"" }
+        "\"Aku janji tidak akan membocorkan tempat ini ke anak-anak lain,\" kataku tenang sambil menatap Kazuha. \"Sebagai gantinya, ajari aku bagian transisinya. Aku tidak mau cuma jadi pengiring yang mempermalukan pianomu.\"",
+        { "siapa": "b", "tampil": { "b": "malu" }, "teks": "Kazuha terdiam beberapa detik, lalu membuang pandangan ke jendela yang mulai berembun." },
+        "b(biasa): \"...Kamu memang keras kepala. Baiklah. Tapi kalau jari-jarimu terus tersangkut di senar seperti tadi, jangan harap aku akan mengulang bagiannya lebih dari tiga kali.\"",
+        "a(senang): \"Wah, artinya Kazuha setuju ikut festival bersama kita, kan?!\"",
+        "b(kaget): \"A-aku belum bilang setuju! Aku cuma mau memastikan gitaris amatir ini tidak merusak progresi nadaku!\"",
+        "Sera terkikik pelan melihat telinga Kazuha yang sedikit memerah, sementara aku akhirnya mengerti bahwa di balik dinding es itu, Kazuha sebenarnya merindukan seseorang yang mau duduk cukup lama di sebelahnya."
+      ]
+    },
+
+    "bab1_c": {
+      "lanjut": "bab2",
+      "baris": [
+        "\"Kalau soal jadwal ruangan dan perizinan panitia, biar aku minta Chiharu bantu urus,\" kataku. \"Jadi kamu bisa fokus di musik tanpa diganggu rapat yang berisik.\"",
+        { "siapa": "b", "tampil": { "b": "biasa" }, "teks": "Kazuha tampak berpikir sejenak. \"Adik kelas yang selalu pakai syal kotak-kotak itu? Setidaknya dia tidak banyak bicara hal yang tidak perlu.\"" },
+        "Saat aku mengirim pesan singkat, tak sampai lima menit kemudian pintu ruang musik sudah diketuk pelan.",
+        { "siapa": "c", "tampil": { "c": "senang" }, "teks": "\"Permisi! Aku bawakan kunci cadangan dan jadwal pemakaian aula—wah, ternyata beneran jadi bertiga, ya!\"" },
+        "a(senang): \"Chiharu cepat sekali! Terima kasih banyak sudah membantu kami.\"",
+        "c(malu): \"Sudah tugasku kok, Kak Sera. Lagipula... aku juga pengin lihat panggung kalian bertiga berhasil sampai hari H nanti.\"",
+        "Di tengah senyum ceria Chiharu, aku sempat menangkap sorot matanya yang melirik kami bertiga dengan sedikit rasa iri yang cepat ia sembunyikan."
       ]
     },
 
     "bab2": {
-      "bab": "Bab 2 · Jalan Pulang",
+      "bab": {
+        "judul": "Bab 2 · Jalan Pulang di Bawah Lampu",
+        "label": "Bagian Kedua",
+        "durasi": 2500
+      },
       "baris": [
-        { "bg": "jalan-malam", "tampil": { "a": null, "b": null }, "teks": "Lampu jalan menyala satu per satu. Napasmu berubah menjadi uap putih." },
-        { "siapa": "c", "tampil": { "c": "senang" }, "teks": "\"Pulang bareng? Aku bawa dua payung. Eh, satu saja ternyata.\"" },
+        { "bg": "ruang-musik", "tampil": { "a": "biasa", "b": "biasa", "c": null }, "teks": "Dua minggu berlalu dengan cepat. Setiap pulang sekolah, ruang musik tua berubah menjadi dunia kecil kami berempat—tiga orang yang memainkan musik, dan Chiharu yang diam-diam menjaga semuanya tetap berjalan." },
+        "Namun semakin lagu itu mendekati sempurna, semakin terasa ada sesuatu yang tidak pernah diucapkan di antara nada-nadanya.",
+        "Ketika aku dan Kazuha menyempurnakan bagian instrumental, Sera selalu duduk di sudut ruangan sambil memeluk lutut, tersenyum manis—tetapi matanya menatap kami dengan kesepian yang ganjil.",
+        "Sebaliknya, setiap kali Sera menyandar ringan di bahuku saat membaca lirik, Kazuha akan memukul tuts piano sedikit lebih keras lalu berdiri dengan alasan mencari udara segar.",
+        { "bg": "jalan-malam", "tampil": { "a": null, "b": null, "c": null }, "teks": "Malam itu latihan selesai lebih larut dari biasanya. Lampu jalan di sepanjang trotoar bersinar kekuningan, memantul di atas salju yang menumpuk di pinggir aspal." },
+        { "siapa": "c", "tampil": { "c": "senang" }, "teks": "\"Pulang bareng, Kak? Aku bawa roti daging hangat dari minimarket depan. Eh... payungku juga cuma satu ternyata, lupa kumasukkan yang cadangan.\"" },
+        "Chiharu menggaruk pipinya sambil tersenyum canggung, namun belum sempat aku melangkah, suara dua orang lainnya terdengar dari gerbang sekolah di belakang kami.",
+        { "siapa": "a", "tampil": { "a": "sedih" }, "teks": "Sera berdiri di bawah lampu pos jaga tanpa syal, menatap langit malam sambil memegang ponselnya erat-erat." },
+        { "siapa": "b", "tampil": { "b": "biasa" }, "teks": "Sementara beberapa meter di depan, Kazuha sudah berjalan sendirian masuk ke jalanan bersalju tanpa payung dan tanpa menoleh sedikit pun." },
+        "c(biasa): \"...Kak {nama}. Kalau kamu terus mencoba berdiri di tengah-tengah tanpa memilih ke mana harus melangkah, saljunya keburu menenggelamkan jejak siapa pun yang menunggumu.\"",
+        "Kata-kata Chiharu pelan, hampir tenggelam oleh suara angin malam, tetapi cukup tajam untuk membuatku terdiam.",
         { "pilihan": [
-          { "teks": "Berbagi payung dengan Karakter C.",     "afeksi": { "c": 10 },         "ke": "bab2_x" },
-          { "teks": "Menolak dengan sopan.",                 "afeksi": { "a": 5 },          "ke": "bab2_y" },
-          { "teks": "Ajak Karakter B yang kebetulan lewat.", "afeksi": { "b": 6, "c": -2 }, "ke": "bab2_z" }
+          { "teks": "Berjalan menghampiri Sera dan menemaninya pulang sampai stasiun.", "afeksi": { "a": 16, "b": -2 }, "ke": "bab2_a" },
+          { "teks": "Berlari mengejar Kazuha yang berjalan sendirian ke tengah salju malam.", "afeksi": { "b": 16, "a": -2 }, "ke": "bab2_b" },
+          { "teks": "Memilih berbagi satu payung dengan Chiharu dan pulang perlahan bersamanya.", "afeksi": { "c": 16 }, "ke": "bab2_c" }
         ] }
       ]
     },
-    "bab2_x": {
+
+    "bab2_a": {
       "lanjut": "bab3",
       "baris": [
-        "c(senang): Jalur A: Karakter C tersenyum. Karakter C Afeksi++"
+        { "tampil": { "b": null, "c": null, "a": "kaget" }, "teks": "Aku menunduk meminta maaf pada Chiharu, lalu melangkah cepat menghampiri Sera sebelum ia berjalan ke halte sendirian." },
+        "\"Tanganmu dingin sekali,\" kataku sambil melepaskan syalku dan melingkarkannya di leher Sera. \"Kenapa belum pulang dari tadi?\"",
+        "a(malu): \"Eh...? Aku cuma takut kalau langsung pulang, latihan hari ini rasanya benar-benar selesai.\"",
+        "Kami berjalan berdampingan menyusuri jalanan malam yang sepi. Salju menempel di bahu jaket kami, dan langkah kaki kami berderak pelan di atas trotoar putih.",
+        "a(sedih): \"Jujur ya, {nama}... kadang aku merasa iri melihat kamu dan Kazuha saat kalian berdiskusi soal nada. Kalian seperti bicara dalam bahasa yang hanya kalian berdua pahami.\"",
+        "\"Itu nggak benar, Sera. Tanpa suaramu, lagu itu nggak pernah hidup.\"",
+        "a(biasa): \"Benarkah?\" Ia berhenti tepat di bawah lampu jalan, menatapku dengan mata cokelat yang berkaca-kaca karena dingin—atau karena sesuatu yang lebih dalam.",
+        "a(sedih): \"Aku selalu berusaha menjadi orang yang paling mudah disukai semua orang. Tapi untuk pertama kalinya... aku ingin menjadi orang yang paling kamu pilih, bukan cuma yang paling mudah diajak tersenyum.\"",
+        "a(malu): \"Maaf, aku bicara aneh lagi! Lupakan saja ya... ayo jalan terus sebelum keretanya lewat.\"",
+        "Ia menggenggam ujung lengan jaketku sepanjang sisa perjalanan ke stasiun, seakan takut jika ia melepaskannya, aku akan langsung menghilang ke dalam malam."
       ]
     },
-    "bab2_y": {
+
+    "bab2_b": {
       "lanjut": "bab3",
       "baris": [
-        "c(senang): Jalur B: Karakter B tersenyum. Karakter B Afeksi+"
+        { "tampil": { "a": null, "c": null, "b": "biasa" }, "teks": "Aku segera berlari melewati lampu jalan, mengejar siluet mantel gelap Kazuha yang hampir lenyap di tikungan bersalju." },
+        "\"Kazuha! Tunggu sebentar—saljunya makin deras!\"",
+        "b(kaget): \"...Kamu gila? Kenapa berlari mengejarku segala? Aku biasa pulang sendiri.\"",
+        "Napasku terengah, mengeluarkan asap putih di antara kami. Di rambut hitamnya, butiran salju mulai menumpuk seperti bintang kecil yang rapuh.",
+        "\"Kamu selalu bilang terbiasa sendirian,\" ujarku sambil melangkah sejajar dengannya. \"Padahal sejak minggu lalu kamu selalu tinggal paling akhir di ruang musik sampai jari-jarimu kaku.\"",
+        "b(sedih): \"...Itu karena minggu depan ibuku memintaku ikut audisi konservatori di luar negeri. Kalau aku lolos, semester depan aku mungkin tidak ada di sekolah ini lagi.\"",
+        "Langkahku terhenti seketika. Angin musim dingin seolah membekukan seluruh kalimat yang ingin kukatakan.",
+        "b(biasa): \"Jangan pasang wajah bodoh seperti itu. Aku belum memutuskan apa-apa. Aku cuma... tidak tahu harus membicarakan ini pada siapa.\"",
+        "b(malu): \"Sera terlalu baik sampai rasanya menyakitkan melihatnya. Sedangkan kamu... kamu satu-satunya orang yang tidak pernah memperlakukanku seperti boneka piala.\"",
+        "Kazuha menunduk, menyembunyikan wajahnya di balik kerah mantel hitam. \"Untuk malam ini saja... jalanlah sedikit lebih pelan. Kakiku dingin.\""
       ]
     },
-    "bab2_z": {
+
+    "bab2_c": {
       "lanjut": "bab3",
       "baris": [
-        "c(sedih): Jalur C: Karakter B Afeksi+ Karakter C Afeksi--"
+        { "tampil": { "a": null, "b": null, "c": "kaget" }, "teks": "Aku menarik napas panjang lalu melangkah ke bawah payung kecil yang dipegang Chiharu. \"Ayo pulang. Nanti roti dagingnya keburu dingin.\"" },
+        "c(malu): \"Eh?! Kak {nama} nggak mengejar Kak Sera atau Kak Kazuha?\"",
+        "\"Mereka berdua punya jalannya masing-masing malam ini. Lagi pula, kamu sudah menunggu dari tadi kan?\"",
+        "Payung itu memang sempit. Bahu kami bersentuhan setiap kali melangkah menghindari genangan salju yang mulai membeku. Kehangatan kecil itu terasa sangat nyata.",
+        "c(senang): \"Hehe, tahu gitu aku sengaja nggak bawa payung cadangan dari awal!\"",
+        "Ia menyodorkan sebelah roti daging hangat ke tanganku, lalu tertawa kecil melihatku kesulitan memegangnya dengan jari yang beku.",
+        "c(biasa): \"Tapi aku serius lho soal tadi, Kak. Aku lihat sendiri gimana Kak Sera menahan air matanya waktu dengar kalian latihan, dan gimana Kak Kazuha diam-diam menatap punggung Kakak.\"",
+        "c(sedih): \"Kakak itu baik banget... tapi kebaikan yang dibagi rata ke semua orang kadang malah bikin orang yang paling peduli jadi paling terluka.\"",
+        "c(malu): \"Termasuk... orang yang cuma bisa berdiri di samping sambil pegang payung seperti aku ini.\"",
+        "Suara Chiharu bergetar tipis sebelum ia cepat-cepat menoleh ke depan, pura-pura fokus menghitung lampu jalan sampai kami tiba di persimpangan."
       ]
     },
 
     "bab3": {
-      "bab": "Bab 3 · Penentuan Ending",
+      "bab": {
+        "judul": "Bab 3 · Retakan di Atap Sekolah",
+        "label": "Bagian Ketiga",
+        "durasi": 2500
+      },
       "baris": [
-        { "bg": "atap-salju", "tampil": { "c": null }, "teks": "Malam festival. Dari atap, lampu-lampu kota tampak seperti bintang yang jatuh." },
-        "Ending ditentukan otomatis dari nilai afeksi tertinggi (lihat halaman Afeksi).",
+        { "bg": "atap-salju", "tampil": { "a": null, "b": null, "c": null }, "teks": "Tiga hari sebelum Festival Musim Dingin, kabar tentang beasiswa musik Kazuha akhirnya bocor di sekolah. Rumor menyebar lebih cepat daripada angin dingin di lorong." },
+        "Latihan sore itu berakhir dengan keheningan yang mencekik. Tidak ada lagi tawa, tidak ada lagi cokelat hangat—hanya suara jam dinding yang berdetak berat.",
+        "Saat aku menyusul ke atap sekolah, langit sudah berwarna kelabu pucat. Salju menumpuk tebal di pagar besi, dan semua orang yang kucari ternyata sudah berada di sana.",
+        { "siapa": "a", "tampil": { "a": "sedih", "b": "biasa", "c": "biasa" }, "teks": "Sera berdiri di dekat pintu atap dengan mata sembab. Di seberangnya, Kazuha memeluk tas partiturnya dengan wajah dingin yang dipaksakan." },
+        "a(sedih): \"Kenapa kamu tidak pernah bilang, Kazuha? Kita berjanji menyelesaikan musim dingin ini bertiga... kenapa rasanya aku satu-satunya orang yang tidak diberi tahu apa-apa?\"",
+        "b(biasa): \"Jangan bicara seolah-olah kita terikat janji seumur hidup, Sera. Aku cuma menemani kalian latihan. Setelah festival selesai, aku pergi atau tidak bukan urusan siapa-siapa.\"",
+        "b(sedih): \"Lagipula... bukankah sejak awal kamu sudah tahu? Kamu hanya pura-pura tidak melihatnya supaya semuanya tetap terlihat indah di depanmu!\"",
+        "a(kaget): \"Itu—tidak benar! Aku cuma tidak ingin kita terpecah sebelum lagu kita bahkan sempat didengar!\"",
+        { "siapa": "c", "tampil": { "c": "kaget" }, "teks": "\"Cukup! Berhenti saling menyalahkan begitu!\" Chiharu melangkah maju di antara mereka, napasnya memburu dengan syal yang berantakan." },
+        "c(sedih): \"Yang paling salah di sini bukan Kak Sera yang takut kehilangan, dan bukan Kak Kazuha yang takut berharap!\"",
+        "Chiharu menoleh tajam ke arahku. Matanya berkaca-kaca, tetapi suaranya lantang dan jujur di tengah angin atap.",
+        "c(biasa): \"Kak {nama} selalu berdiri diam di tengah, tersenyum ke semua arah, padahal Kakak tahu betul perasaan mereka! Kalau Kakak nggak berani jujur sekarang, panggung lusa nanti cuma bakal jadi kenangan paling menyakitkan buat kita semua!\"" ,
+        "Kazuha menoleh sekilas padaku dengan sorot mata penuh tantangan sekaligus luka, lalu berbalik turun menuju ruang musik. Sera menggigit bibirnya, tangannya gemetar di pagar atap, sementara Chiharu berdiri di tempatnya menunggu jawabanku.",
+        { "pilihan": [
+          { "teks": "Mendekati Sera yang gemetar dan menggenggam tangannya di bawah langit atap.", "afeksi": { "a": 22, "b": -4 }, "ke": "bab3_a" },
+          { "teks": "Berlari menyusul Kazuha ke ruang musik sebelum ia benar-benar menutup dirinya lagi.", "afeksi": { "b": 22, "a": -4 }, "ke": "bab3_b" },
+          { "teks": "Menghampiri Chiharu yang masih berdiri tegang dan mengakui kejujurannya.", "afeksi": { "c": 22 }, "ke": "bab3_c" },
+          { "teks": "Menghela napas dan berkata bahwa yang terpenting sekarang adalah menyelesaikan festival dengan baik.", "afeksi": { "a": 2, "b": 2, "c": 2 }, "ke": "bab3_netral" }
+        ] }
+      ]
+    },
+
+    "bab3_a": {
+      "lanjut": "bab4",
+      "baris": [
+        { "tampil": { "b": null, "c": null, "a": "sedih" }, "teks": "Aku melangkah menghampiri Sera. Chiharu menatapku sebentar dengan senyum kecil yang getir, lalu mundur menutup pintu atap pelan-pelan." },
+        "Saat tanganku menggenggam jemari Sera yang sedingin es, bahunya bergetar hebat dan ia langsung menyandarkan dahinya di dadaku.",
+        "a(sedih): \"Aku jahat ya, {nama}... Aku selalu bilang ingin kita bertiga tetap bersama. Tapi jauh di dalam hati, aku selalu ingin kamu hanya menatapku.\"",
+        "\"Kamu nggak jahat, Sera,\" bisikku sambil mempererat genggaman tanganku. \"Aku juga salah karena baru sadar sekarang betapa kerasnya kamu menahan semuanya sendirian.\"",
+        "a(malu): \"Jangan lepaskan... setidaknya sampai salju di atap ini berhenti turun. Aku nggak sekuat Kazuha yang bisa berpura-pura tidak butuh siapa-siapa.\"",
+        "Ia mendongak, air mata hangat mengalir di pipinya yang memerah oleh angin Desember.",
+        "a(senang): \"Di panggung nanti... aku tidak akan bernyanyi untuk semua orang di aula. Aku hanya ingin menyanyikan lagu itu untukmu.\"",
+        "Di atas atap yang putih, pelukan itu terasa seperti janji yang rapuh namun nyata—meski aku tahu ada hati lain di lantai bawah yang harus kami hadapi besok."
+      ]
+    },
+
+    "bab3_b": {
+      "lanjut": "bab4",
+      "baris": [
+        { "bg": "ruang-musik", "tampil": { "a": null, "c": null, "b": null }, "teks": "Aku meminta maaf pada Sera dan Chiharu, lalu berlari menuruni tangga menuju ruang musik lama. Pintu kayu terbuka sedikit, dan suara tuts piano ditekan berulang-ulang dengan nada yang kacau." },
+        { "siapa": "b", "tampil": { "b": "sedih" }, "teks": "Kazuha duduk membungkuk di depan piano, kedua tangannya terkepal di atas tuts. Untuk pertama kalinya, pertahanannya runtuh tanpa suara." },
+        "\"Sudah kubilang jangan ke sini!\" bentaknya tanpa menoleh. \"Pergi ke atap sana. Sera menunggumu. Semua orang selalu memilih orang yang hangat seperti dia.\"",
+        "Aku berjalan ke samping bangku piano dan meletakkan tanganku di atas tangannya yang dingin.",
+        "b(kaget): \"Apa yang—lepas!\"",
+        "\"Kamu selalu bilang tidak butuh siapa-siapa, tapi kenapa jari-jarimu gemetar begini?\" kataku pelan namun tegas. \"Kalau kamu memang mau pergi ke luar negeri, setidaknya tatap mataku dan bilang kamu tidak pernah peduli dengan lagu kita.\"",
+        "Kazuha menatapku lama. Di balik tatapan biru yang biasanya tajam itu, ada ketakutan yang selama ini ia kunci rapat-rapat.",
+        "b(sedih): \"...Bodoh. Mana mungkin aku tidak peduli. Justru karena aku peduli, aku takut kalau aku bertahan lebih lama... aku tidak akan sanggup melepaskanmu.\"",
+        "b(malu): \"Jangan menatapku begitu. Di panggung nanti, mainkan gitarmu dengan benar. Aku akan bermain untukmu... hanya untukmu.\""
+      ]
+    },
+
+    "bab3_c": {
+      "lanjut": "bab4",
+      "baris": [
+        { "tampil": { "a": null, "b": null, "c": "kaget" }, "teks": "Sera berlari turun lebih dulu dengan wajah tertunduk, menyusul jejak Kazuha. Tinggal aku dan Chiharu di atap yang dingin." },
+        "\"Kamu benar, Chiharu,\" kataku pelan sambil menatap pagar atap yang tertutup salju. \"Selama ini aku bersembunyi di balik kata 'menjaga suasana', padahal aku cuma pengecut.\"",
+        "c(malu): \"...Eh? Aku tadi terlalu kasar ya bicaranya? Maaf, Kak, aku cuma nggak tahan lihat Kakak menyakiti diri sendiri juga.\"",
+        "Chiharu menghela napas panjang, membenarkan syal kotak-kotaknya yang melilit leher. Wajahnya yang selalu tegas tiba-tiba terlihat kecil dan lelah.",
+        "c(sedih): \"Sebenarnya aku tahu kok, aku ini cuma adik kelas yang muncul belakangan. Aku nggak bisa main piano seindah Kak Kazuha, nggak bisa menyanyi semerdu Kak Sera.\"",
+        "\"Tapi kamu satu-satunya yang berani menarikku keluar sebelum semuanya runtuh,\" jawabku jujur. \"Kamu selalu memikirkan aku saat aku bahkan lupa memikirkan diriku sendiri.\"",
+        "c(kaget): \"Kak {nama}... jangan bicara hal aneh begitu di depan anak kecil!\"",
+        "c(senang): \"Tapi... makasih sudah mendengarkan omelanku. Ayo turun, aku masih harus mengecek kabel mikrofon aula sebelum besok latihan terakhir.\"",
+        "Untuk pertama kalinya sejak Desember dimulai, kepalaku terasa jernih—dan senyum Chiharu di bawah langit abu-abu tampak jauh lebih terang dari salju."
+      ]
+    },
+
+    "bab3_netral": {
+      "lanjut": "bab4",
+      "baris": [
+        { "tampil": { "a": "sedih", "b": "biasa", "c": "sedih" }, "teks": "\"Kita selesaikan dulu festival ini baik-baik,\" ucapku pelan, berusaha terdengar tenang. \"Semua masalah pribadi bisa kita bicarakan setelah panggung selesai.\"" },
+        "Hening sesaat menyelimuti atap. Angin musim dingin membawa butiran salju halus menyapu wajah kami berempat.",
+        "b(biasa): \"...Jawaban khas orang yang tidak berani mengambil risiko.\"",
+        "a(sedih): \"Baiklah. Demi lagu kita... mari bertahan tiga hari lagi.\"",
+        "c(sedih): \"...Terserah Kakak saja. Tapi jangan salahkan siapa-siapa kalau setelah lagu terakhir berhenti, semuanya sudah terlambat.\"",
+        "Satu per satu mereka berbalik meninggalkan atap, menyisakan jejak kaki yang terpisah di atas salju putih."
+      ]
+    },
+
+    "bab4": {
+      "bab": {
+        "judul": "Bab 4 · Malam Festival Musim Dingin",
+        "label": "Klimaks",
+        "durasi": 2500
+      },
+      "baris": [
+        { "bg": "sekolah-salju", "tampil": { "a": null, "b": null, "c": null }, "teks": "Hari Festival Musim Dingin akhirnya tiba. Salju turun lebat sejak siang, menyelimuti atap aula dan deretan lampu hias di halaman sekolah." },
+        "Di dalam aula yang penuh sesak oleh siswa dan guru, giliran kami diumumkan sebagai penampil penutup sebelum malam tiba.",
+        { "bg": "ruang-musik", "tampil": { "a": "biasa", "b": "biasa", "c": "senang" }, "teks": "Di ruang tunggu, suara riuh penonton terdengar samar dari balik tirai. Chiharu memeriksa senar gitarku untuk terakhir kalinya, Sera menarik napas dalam di dekat jendela, dan Kazuha memejamkan mata di sudut ruangan." },
+        "c(senang): \"Semua beres! Mikrofon sudah dicek, lampu panggung sudah siap. Apapun yang terjadi nanti di luar sana, mainkan saja lagu terbaik kalian!\"",
+        "b(biasa): \"Jangan sampai salah tempo di bagian jembatan lagu, {nama}.\"",
+        "a(senang): \"Ayo, semuanya. Mari buat musim dingin ini tidak pernah terlupakan.\"",
+        { "bg": "hitam", "tampil": { "a": null, "b": null, "c": null }, "teks": "Lampu panggung padam sejenak, lalu sorot cahaya putih hangat menyala menerangi kami bertiga di tengah panggung." },
+        "Begitu aku memetik akor pembuka, suara piano Kazuha masuk menyusul—jernih, kuat, dan menggetarkan seluruh ruangan. Lalu suara Sera mengalun bening, membawa lirik tentang salju yang jatuh di antara dua hati yang tak pernah sempat jujur.",
+        "Di bagian klimaks lagu, seluruh ketegangan, luka, dan pengakuan yang kami tahan selama berminggu-minggu seakan meledak menjadi satu harmoni yang menyakitkan sekaligus indah.",
+        "Saat nada terakhir bergetar lalu menghilang, aula sempat terdiam satu detik penuh—sebelum tepuk tangan gemuruh memenuhi ruangan.",
+        { "bg": "jalan-malam", "tampil": { "a": null, "b": null, "c": null }, "teks": "Dua jam kemudian, keramaian festival perlahan bubar. Lampion sekolah mulai dimatikan satu per satu, dan salju malam kembali turun menutupi jejak kaki para siswa." },
+        "Di gerbang belakang yang sunyi, kami terpisah setelah merapikan alat. Namun aku tahu, jika aku tidak bergerak malam ini juga, musim dingin ini akan berakhir dengan penyesalan seumur hidup.",
+        { "pilihan": [
+          { "teks": "Berlari ke halaman depan tempat Sera berdiri menatap lampu salju.", "afeksi": { "a": 26 }, "ke": "bab4_a" },
+          { "teks": "Kembali ke ruang musik lama tempat Kazuha membereskan partiturnya sendirian.", "afeksi": { "b": 26 }, "ke": "bab4_b" },
+          { "teks": "Menyusul Chiharu di jalanan malam sebelum ia pulang dengan kereta terakhir.", "afeksi": { "c": 26 }, "ke": "bab4_c" },
+          { "teks": "Tetap diam di koridor kosong, membiarkan malam berlalu tanpa mengejar siapa pun.", "ke": "bab4_netral" }
+        ] }
+      ]
+    },
+
+    "bab4_a": {
+      "lanjut": "bab5",
+      "baris": [
+        { "bg": "sekolah-salju", "tampil": { "a": "biasa" }, "teks": "Aku menemukannya berdiri sendirian di dekat pohon pinus gerbang depan, masih mengenakan kardigan putih yang penuh taburan salju halus." },
+        "a(kaget): \"{nama}? Kukira kamu masih di aula bersama panitia.\"",
+        "\"Panggungnya sudah selesai, tapi ceritaku belum,\" jawabku sambil berhenti tepat di hadapannya. \"Sera, aku ingin berhenti berpura-pura baik-baik saja.\"",
+        "a(sedih): \"...Kamu sadar kan apa artinya kalau kamu datang mencariku di sini sekarang?\"",
+        "\"Iya. Aku sadar betul.\"",
+        "Sera memejamkan mata sejenak. Saat ia membukanya kembali, seluruh topeng 'anak populer yang selalu ceria' itu hilang sepenuhnya—yang tersisa hanya seorang gadis yang mencintaiku dengan seluruh ketakutannya.",
+        "a(malu): \"Jangan pernah berubah pikiran setelah malam ini, ya... Aku egois, {nama}. Kalau kamu memilihku, aku benar-benar akan memegangmu erat-erat.\""
+      ]
+    },
+
+    "bab4_b": {
+      "lanjut": "bab5",
+      "baris": [
+        { "bg": "ruang-musik", "tampil": { "b": "biasa" }, "teks": "Lorong gedung lama sudah gelap total, hanya cahaya biru salju dari jendela yang menerangi ruang musik. Kazuha sedang menutup penutup piano perlahan." },
+        "b(kaget): \"Kenapa kembali ke sini? Acaranya sudah selesai.\"",
+        "\"Karena kamu belum bilang apakah kamu akan tetap pergi setelah malam ini,\" ujarku sambil berjalan mendekat ke arah piano.",
+        "b(sedih): \"...Jangan membuat segalanya jadi sulit, {nama}. Jika aku tinggal, aku takut suatu hari aku harus bersaing dengan senyum seseorang yang jauh lebih hangat dariku.\"",
+        "\"Kalau begitu jangan bersaing dengan siapa pun. Lihat aku saja.\"",
+        "Kazuha terdiam, tangannya masih menempel di atas kayu piano yang dingin. Perlahan, ia melangkah mendekat hingga bahu kami hampir bersentuhan.",
+        "b(malu): \"...Dasar keras kepala. Kalau begitu, bertanggung jawablah karena sudah membuatku ragu meninggalkan kota ini.\""
+      ]
+    },
+
+    "bab4_c": {
+      "lanjut": "bab5",
+      "baris": [
+        { "bg": "jalan-malam", "tampil": { "c": "kaget" }, "teks": "Aku berlari menyusuri jalanan malam hingga melihat syal kotak-kotak yang familier berhenti di bawah lampu penyeberangan." },
+        "c(kaget): \"Kak {nama}?! Kenapa lari-lari begini tanpa pakai syal? Bukannya di sekolah masih ada perayaan panitia?\"",
+        "\"Aku cari kamu,\" kataku sambil mengatur napas yang berubah menjadi kabut putih. \"Selama tiga minggu ini, kamu selalu memastikan semua orang bahagia... tapi nggak ada yang tanya apakah kamu sendiri kedinginan.\"",
+        "c(malu): \"A-apa sih Kak... aku nggak butuh dikasihani segala, tahu!\"",
+        "\"Bukan kasihan, Chiharu. Aku cuma baru sadar... setiap kali aku tersesat di antara kerumitan mereka, suara kamu yang paling jujur menarikku pulang.\"",
+        "Mata Chiharu melebar. Ia menunduk menyembunyikan wajahnya di balik syal, tetapi tangannya pelan-pelan meraih ujung jaketku.",
+        "c(senang): \"...Kalau begitu, traktir aku cokelat panas paling mahal di stasiun. Itu syarat pertamanya!\""
+      ]
+    },
+
+    "bab4_netral": {
+      "baris": [
+        { "bg": "sekolah-salju", "tampil": { "a": null, "b": null, "c": null }, "teks": "Aku berdiri di ambang pintu gedung sekolah, menatap salju malam yang perlahan menghapus semua jejak kaki di halaman." },
+        "Di ruang panitia, lampu-lampu sudah padam. Suara piano dan nyanyian di aula tadi kini terasa seperti mimpi singkat yang terlalu cepat berlalu.",
+        "Mungkin jika aku melangkah sekarang, aku masih bisa mengejar salah satu dari mereka sebelum malam benar-benar berakhir.",
+        { "pilihan": [
+          { "teks": "Berbalik dan berlari mengejar orang yang paling dekat di hatiku.", "ke": "bab5" },
+          { "teks": "Melangkah keluar gerbang sendirian menuju malam musim dingin.", "ke": "akhir_netral" }
+        ] }
+      ]
+    },
+
+    "bab5": {
+      "bab": {
+        "judul": "Epilog · Di Bawah Salju Terakhir",
+        "label": "Penutup",
+        "durasi": 2500
+      },
+      "baris": [
+        { "bg": "atap-salju", "tampil": { "a": null, "b": null, "c": null }, "teks": "Malam pergantian tahun tiba bersama turunnya salju terakhir yang paling tenang di kota ini." },
+        "Lonceng kuil terdengar samar dari kejauhan, membawa semua kenangan tentang ruang musik tua, jalan pulang yang dingin, dan melodi yang pernah menyatukan kami.",
+        "Setiap pilihan kecil, setiap keraguan, dan setiap kejujuran yang terucap di tengah musim dingin membawa diriku berdiri di sini malam ini.",
         { "cek_afeksi": { "a": "akhir_a", "b": "akhir_b", "c": "akhir_c", "default": "akhir_netral" } }
       ]
     },
 
-    "akhir_a": { "baris": [
-      { "siapa": "a", "tampil": { "a": "malu" }, "teks": "Teks ending Karakter A." },
-      { "akhir": "Ending A" }
-    ] },
-    "akhir_b": { "baris": [
-      { "siapa": "b", "tampil": { "b": "malu" }, "teks": "Teks ending Karakter B." },
-      { "akhir": "Ending B" }
-    ] },
-    "akhir_c": { "baris": [
-      { "siapa": "c", "tampil": { "c": "malu" }, "teks": "Teks ending Karakter C." },
-      { "akhir": "Ending C" }
-    ] },
-    "akhir_netral": { "baris": [
-      { "bg": "hitam", "teks": "Ending netral: tidak ada yang cukup dekat denganmu." },
-      { "akhir": "Ending Netral" }
-    ] }
+    "akhir_a": {
+      "baris": [
+        { "bg": "atap-salju", "tampil": { "a": "senang" }, "teks": "Di atap sekolah yang baru saja dibuka untuk acara penghitungan tahun baru, Sera berdiri menatap gemerlap lampu kota dengan senyum yang tak lagi dibuat-buat." },
+        "a(senang): \"Selamat malam, {nama}. Akhirnya kita sampai juga di hari terakhir tahun ini.\"",
+        "Aku melangkah ke sampingnya dan memasangkan sepasang sarung tangan rajut hangat ke tangannya yang kecil.",
+        "a(malu): \"Eh, masih ingat saja kalau aku paling sering lupa bawa sarung tangan...\"",
+        "\"Tentu saja. Lagipula sekarang tugasku memastikan tanganmu nggak dingin lagi.\"",
+        "Sera terdiam sebentar, lalu menyandarkan kepalanya perlahan di bahuku. Salju jatuh lembut di rambut cokelatnya, tetapi kali ini tidak ada lagi kecemasan di matanya.",
+        "a(sedih): \"Kazuha kemarin mengirim pesan. Katanya dia tetap berangkat ke konservatori bulan depan... tapi dia bilang suatu hari nanti dia ingin bermain piano lagi untuk lagu kita.\"",
+        "\"Suatu hari nanti, kita pasti akan menyambutnya lagi dengan musik yang lebih baik,\" jawabku tenang.",
+        "a(senang): \"Iya. Tapi sebelum hari itu datang... terima kasih sudah memilih untuk tetap tinggal di sisiku, {nama}.\"",
+        "Di bawah langit malam yang dipenuhi cahaya kota dan salju putih, ia menggenggam tanganku erat—sebuah awal baru yang akhirnya tidak lagi dibangun di atas kebohongan yang manis.",
+        { "akhir": "Ending A · Melodi di Pelukan Salju (Sera Ogino)" }
+      ]
+    },
+
+    "akhir_b": {
+      "baris": [
+        { "bg": "ruang-musik", "tampil": { "b": "biasa" }, "teks": "Saat siswa lain berkumpul di halaman sekolah menyambut tahun baru, kami berdua justru kembali ke tempat di mana semuanya bermula: ruang musik lama di lantai tiga." },
+        "Tidak ada pemanas ruangan, hanya mantel musim dingin dan dua pasang napas yang berubah menjadi uap putih di depan piano tua.",
+        "b(biasa): \"...Aku sudah membatalkan keberangkatan musim semi nanti. Ibuku marah besar selama tiga hari penuh.\"",
+        "\"Serius?! Kazuha, kamu yakin nggak akan menyesali keputusan itu?\" tanyaku terkejut.",
+        "b(malu): \"Berisik. Aku cuma menunda satu semester untuk ikut ujian masuk di dalam negeri saja. Lagipula... kalau aku pergi sekarang, aku belum sempat mendengar gitarmu jadi lebih baik.\"",
+        "Ia menekan tuts piano perlahan, memainkan intro lagu festival kami dengan tempo yang jauh lebih lembut dan hangat daripada sebelumnya.",
+        "b(senang): \"Sera bilang dia mengerti. Anehnya... saat aku jujur kepadanya kemarin, rasanya tidak seburuk yang kubayangkan.\"",
+        "Aku duduk di sampingnya di bangku piano yang sempit, bahu kami saling bersentuhan. Kazuha melirikku sekilas lalu meletakkan kepalanya sebentar di pundakku tanpa menghentikan jari kirinya.",
+        "b(malu): \"...Hanya untuk musim dingin ini, tetaplah di sampingku sampai lagunya selesai.\"",
+        "Denting piano kembali menggema di ruangan yang sunyi—bukan lagi lagu tentang perpisahan, melainkan janji yang akhirnya berani ia ucapkan dengan jujur.",
+        { "akhir": "Ending B · Nada di Balik Salju (Kazuha Touyama)" }
+      ]
+    },
+
+    "akhir_c": {
+      "baris": [
+        { "bg": "jalan-malam", "tampil": { "c": "senang" }, "teks": "Malam itu, kami berjalan berdua menyusuri trotoar dekat stasiun sambil memegang dua gelas cokelat panas yang mengepul di tengah udara beku." },
+        "c(senang): \"Lihat, Kak! Saljunya turun lagi pas banget menjelang tengah malam!\"",
+        "Chiharu berputar kecil di depanku, syal kotak-kotaknya melambai riang. Tidak ada ketegangan yang menyesakkan, tidak ada kata-kata yang harus ditebak-tebak di antara kami.",
+        "c(biasa): \"Ngomong-ngomong, Kak Sera dan Kak Kazuha kelihatannya sudah mulai bicara seperti biasa lagi kemarin. Kakak nggak menyesal kan, melepas mereka berdua dan malah jalan sama adik kelas yang berisik ini?\"",
+        "\"Kalau ada yang harus kusesali, itu cuma karena aku butuh waktu selama itu untuk sadar siapa yang selalu ada di belakangku.\"",
+        "c(malu): \"K-Kak {nama}! Jangan bilang hal memalukan seperti itu di tengah jalan umum!\"",
+        "Ia buru-buru menarik ujung syalnya menutupi hidung, namun matanya yang berbinar tak bisa menyembunyikan senyumnya.",
+        "c(senang): \"Tapi... tahun depan aku juga sudah naik ke tingkat yang sama denganmu. Jadi siap-siap saja, aku nggak bakal mundur lagi dari sebelahmu!\"",
+        "Tangannya yang hangat meraih tanganku, memasukkan jemari kami berdua ke dalam saku mantelnya bersama-sama.",
+        "Di bawah lampu jalan yang memantul di atas salju putih, langkah kami terasa ringan menuju musim semi yang baru.",
+        { "akhir": "Ending C · Kehangatan Syal Desember (Chiharu Sugimoto)" }
+      ]
+    },
+
+    "akhir_netral": {
+      "baris": [
+        { "bg": "hitam", "tampil": { "a": null, "b": null, "c": null }, "teks": "Musim dingin berakhir lebih sunyi daripada saat ia datang. Tahun baru berganti tanpa ada satu pun pesan yang berani kukirim lebih dulu." },
+        { "bg": "sekolah-salju", "teks": "Ketika sekolah kembali dibuka di bulan Januari, halaman masih tertutup sisa salju yang mulai mencair menjadi air dingin." },
+        "Sera kembali dikelilingi banyak teman dengan senyum ramahnya yang sempurna, seakan Desember kemarin hanyalah satu acara sekolah biasa.",
+        "Ruang musik lama di lantai tiga kembali terkunci rapat. Kabarnya, Kazuha sudah bersiap mengikuti seleksi musik di luar kota setelah ujian akhir.",
+        "Sementara Chiharu hanya tersenyum sopan setiap kali kami berpapasan di koridor, mengangguk singkat sebelum kembali sibuk dengan tugas OSIS-nya.",
+        "Lagu musim dingin yang pernah kami nyanyikan bersama tetap menjadi kenangan terindah di aula SMA Hoshigaoka—hanya saja, ketika salju mencair nanti, tidak ada satu pun di antara kami yang benar-benar tahu bagaimana seharusnya akhir cerita itu ditulis.",
+        { "akhir": "Ending Netral · Jejak Salju yang Mencair" }
+      ]
+    }
   }
 }

@@ -53,10 +53,12 @@ require __DIR__ . '/../includes/header.php';
         <label class="field">
             <span>Password</span>
             <input type="password" name="password" required minlength="6" autocomplete="new-password">
+            <p style="font-size: small;">Password minimal harus 6 karakter</p>
         </label>
         <label class="field">
             <span>Ulangi password</span>
             <input type="password" name="password2" required minlength="6" autocomplete="new-password">
+            
         </label>
         <?= submit_ghost() ?>
         <div class="form-actions">

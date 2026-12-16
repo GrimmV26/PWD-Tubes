@@ -81,7 +81,6 @@ require __DIR__ . '/../includes/header.php';
 ?>
 <div class="page-head">
     <div>
-        <p class="eyebrow">CRUD 2 · Afeksi</p>
         <h1 class="h1">Afeksi</h1>
         <p class="muted">Seberapa dekat kamu dengan tiap karakter. Nilainya hanya berubah lewat pilihanmu di cerita (tidak bisa diatur manual) dan menentukan ending. Di sini kamu bisa menambahkan catatan untuk tiap karakter.</p>
     </div>

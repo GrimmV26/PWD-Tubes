@@ -1,7 +1,7 @@
 <?php
 
-define('APP_NAME', 'Yuki no Oto');
-define('APP_TAGLINE', 'Visual novel musim dingin');
+define('APP_NAME', 'SnowFall');
+define('APP_TAGLINE', 'Visual novel');
 
 define('DB_DRIVER', 'mysql');
 
