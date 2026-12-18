@@ -7,11 +7,11 @@ define('APP_TAGLINE', 'Visual novel');
 // Driver DB: 'mysql' buat XAMPP atau 'sqlite' kalau mau portable tanpa server MySQL
 define('DB_DRIVER', 'mysql');
 
-define('DB_HOST', '127.0.0.1');
-define('DB_PORT', '3306');
+define('DB_HOST', 'db.fr-roub1.bengt.wasmernet.com');
+define('DB_PORT', '20184');
 define('DB_NAME', 'yuki_vn');
-define('DB_USER', 'root');
-define('DB_PASS', '');
+define('DB_USER', 'user_c1ea9cdf');
+define('DB_PASS', 'pw_7DoyL12qug1FN7hxRPNmf5fbHVmG8nCt');
 
 define('DB_SQLITE_PATH', __DIR__ . '/../data/yuki.sqlite');
 
