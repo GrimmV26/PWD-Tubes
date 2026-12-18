@@ -31,6 +31,7 @@
       "bab": {
         "judul": "Prolog · Salju Pertama",
         "label": "Yuki no Oto",
+        "bgm": "SnowSchool",
         "durasi": 2500
       },
       "baris": [
@@ -78,7 +79,7 @@
     "prolog_b": {
       "lanjut": "bab1",
       "baris": [
-        { "tampil": { "a": null, "c": null }, "teks": "Aku menitipkan pesan singkat pada Sera dan Chiharu, lalu melangkah cepat menyusuri lorong gedung lama yang sepi." },
+        { "bgm": "InnerEmotion", "tampil": { "a": null, "c": null }, "teks": "Aku menitipkan pesan singkat pada Sera dan Chiharu, lalu melangkah cepat menyusuri lorong gedung lama yang sepi." },
         "Semakin dekat ke lantai tiga, udara terasa makin sunyi—hanya suara langkah sepatuku dan gemerisik angin musim dingin di balik jendela kaca buram.",
         "Kazuha berhenti di depan pintu ruang musik, jemarinya sempat membeku di gagang pintu saat menyadari aku mengikutinya.",
         "b(kaget): \"Kenapa kamu mengikutiku? Kalau mau menagih formulir klub, aku sudah bilang tidak tertarik ikut acara ramai-ramai.\"",
@@ -93,7 +94,7 @@
     "prolog_c": {
       "lanjut": "bab1",
       "baris": [
-        { "tampil": { "a": null, "b": null }, "teks": "Aku segera mengambil setengah tumpukan map dari tangan Chiharu sebelum kertas-kertas itu berhamburan ke salju yang mulai basah." },
+        { "bgm": "SunnyDays", "tampil": { "a": null, "b": null }, "teks": "Aku segera mengambil setengah tumpukan map dari tangan Chiharu sebelum kertas-kertas itu berhamburan ke salju yang mulai basah." },
         "c(kaget): \"Eh—nggak usah semuanya juga, Kak! Nanti tangan Kakak kaku karena dingin, kan masih harus main gitar!\"" ,
         "\"Justru karena kamu bawa segini banyak sambil pakai rok sekolah di tengah salju, aku nggak bisa diam saja,\" balasku sambil berjalan di sebelahnya." ,
         "Chiharu membuang muka sedikit, pipinya memerah di balik kerah syal kotak-kotak yang ia tarik sampai menyentuh dagu." ,
@@ -109,6 +110,7 @@
       "bab": {
         "judul": "Bab 1 · Nada di Ruang Musik Lama",
         "label": "Bagian Pertama",
+        "bgm": "InnerEmotion",
         "durasi": 2500
       },
       "baris": [
@@ -140,7 +142,7 @@
     "bab1_a": {
       "lanjut": "bab2",
       "baris": [
-        "\"Suaramu menyatukan semuanya, Sera,\" kataku tulus. \"Tanpa vokalmu, gitar dan piano cuma terdengar seperti dua suara yang berjalan sendiri-sendiri.\"",
+        { "bgm": "SunnyDays", "teks": "\"Suaramu menyatukan semuanya, Sera,\" kataku tulus. \"Tanpa vokalmu, gitar dan piano cuma terdengar seperti dua suara yang berjalan sendiri-sendiri.\"" },
         { "siapa": "a", "tampil": { "a": "malu" }, "teks": "Wajah Sera langsung merona. Ia memegang kedua pipinya dengan tangan yang masih hangat oleh gelas cokelat." },
         "a(senang): \"Kalau {nama} sendiri yang bilang begitu... aku jadi tidak punya alasan untuk mundur, deh! Bagaimana, Kazuha? Mau bantu kami untuk satu panggung saja?\"",
         "b(biasa): \"...Terserah. Tapi aku hanya ikut kalau kalian berlatih sesuai standarku. Aku benci tampil setengah-setengah.\"",
@@ -164,7 +166,7 @@
     "bab1_c": {
       "lanjut": "bab2",
       "baris": [
-        "\"Kalau soal jadwal ruangan dan perizinan panitia, biar aku minta Chiharu bantu urus,\" kataku. \"Jadi kamu bisa fokus di musik tanpa diganggu rapat yang berisik.\"",
+        { "bgm": "SunnyDays", "teks": "\"Kalau soal jadwal ruangan dan perizinan panitia, biar aku minta Chiharu bantu urus,\" kataku. \"Jadi kamu bisa fokus di musik tanpa diganggu rapat yang berisik.\"" },
         { "siapa": "b", "tampil": { "b": "biasa" }, "teks": "Kazuha tampak berpikir sejenak. \"Adik kelas yang selalu pakai syal kotak-kotak itu? Setidaknya dia tidak banyak bicara hal yang tidak perlu.\"" },
         "Saat aku mengirim pesan singkat, tak sampai lima menit kemudian pintu ruang musik sudah diketuk pelan.",
         { "siapa": "c", "tampil": { "c": "senang" }, "teks": "\"Permisi! Aku bawakan kunci cadangan dan jadwal pemakaian aula—wah, ternyata beneran jadi bertiga, ya!\"" },
@@ -178,6 +180,7 @@
       "bab": {
         "judul": "Bab 2 · Jalan Pulang di Bawah Lampu",
         "label": "Bagian Kedua",
+        "bgm": "SunnyDays",
         "durasi": 2500
       },
       "baris": [
@@ -185,7 +188,7 @@
         "Namun semakin lagu itu mendekati sempurna, semakin terasa ada sesuatu yang tidak pernah diucapkan di antara nada-nadanya.",
         "Ketika aku dan Kazuha menyempurnakan bagian instrumental, Sera selalu duduk di sudut ruangan sambil memeluk lutut, tersenyum manis—tetapi matanya menatap kami dengan kesepian yang ganjil.",
         "Sebaliknya, setiap kali Sera menyandar ringan di bahuku saat membaca lirik, Kazuha akan memukul tuts piano sedikit lebih keras lalu berdiri dengan alasan mencari udara segar.",
-        { "bg": "jalan-malam", "tampil": { "a": null, "b": null, "c": null }, "teks": "Malam itu latihan selesai lebih larut dari biasanya. Lampu jalan di sepanjang trotoar bersinar kekuningan, memantul di atas salju yang menumpuk di pinggir aspal." },
+        { "bg": "jalan-malam", "bgm": "SnowSchool", "tampil": { "a": null, "b": null, "c": null }, "teks": "Malam itu latihan selesai lebih larut dari biasanya. Lampu jalan di sepanjang trotoar bersinar kekuningan, memantul di atas salju yang menumpuk di pinggir aspal." },
         { "siapa": "c", "tampil": { "c": "senang" }, "teks": "\"Pulang bareng, Kak? Aku bawa roti daging hangat dari minimarket depan. Eh... payungku juga cuma satu ternyata, lupa kumasukkan yang cadangan.\"" },
         "Chiharu menggaruk pipinya sambil tersenyum canggung, namun belum sempat aku melangkah, suara dua orang lainnya terdengar dari gerbang sekolah di belakang kami.",
         { "siapa": "a", "tampil": { "a": "sedih" }, "teks": "Sera berdiri di bawah lampu pos jaga tanpa syal, menatap langit malam sambil memegang ponselnya erat-erat." },
@@ -203,7 +206,7 @@
     "bab2_a": {
       "lanjut": "bab3",
       "baris": [
-        { "tampil": { "b": null, "c": null, "a": "kaget" }, "teks": "Aku menunduk meminta maaf pada Chiharu, lalu melangkah cepat menghampiri Sera sebelum ia berjalan ke halte sendirian." },
+        { "bgm": "DeepEmotion", "tampil": { "b": null, "c": null, "a": "kaget" }, "teks": "Aku menunduk meminta maaf pada Chiharu, lalu melangkah cepat menghampiri Sera sebelum ia berjalan ke halte sendirian." },
         "\"Tanganmu dingin sekali,\" kataku sambil melepaskan syalku dan melingkarkannya di leher Sera. \"Kenapa belum pulang dari tadi?\"",
         "a(malu): \"Eh...? Aku cuma takut kalau langsung pulang, latihan hari ini rasanya benar-benar selesai.\"",
         "Kami berjalan berdampingan menyusuri jalanan malam yang sepi. Salju menempel di bahu jaket kami, dan langkah kaki kami berderak pelan di atas trotoar putih.",
@@ -219,7 +222,7 @@
     "bab2_b": {
       "lanjut": "bab3",
       "baris": [
-        { "tampil": { "a": null, "c": null, "b": "biasa" }, "teks": "Aku segera berlari melewati lampu jalan, mengejar siluet mantel gelap Kazuha yang hampir lenyap di tikungan bersalju." },
+        { "bgm": "DeepEmotion", "tampil": { "a": null, "c": null, "b": "biasa" }, "teks": "Aku segera berlari melewati lampu jalan, mengejar siluet mantel gelap Kazuha yang hampir lenyap di tikungan bersalju." },
         "\"Kazuha! Tunggu sebentar—saljunya makin deras!\"",
         "b(kaget): \"...Kamu gila? Kenapa berlari mengejarku segala? Aku biasa pulang sendiri.\"",
         "Napasku terengah, mengeluarkan asap putih di antara kami. Di rambut hitamnya, butiran salju mulai menumpuk seperti bintang kecil yang rapuh.",
@@ -235,7 +238,7 @@
     "bab2_c": {
       "lanjut": "bab3",
       "baris": [
-        { "tampil": { "a": null, "b": null, "c": "kaget" }, "teks": "Aku menarik napas panjang lalu melangkah ke bawah payung kecil yang dipegang Chiharu. \"Ayo pulang. Nanti roti dagingnya keburu dingin.\"" },
+        { "bgm": "InnerEmotion", "tampil": { "a": null, "b": null, "c": "kaget" }, "teks": "Aku menarik napas panjang lalu melangkah ke bawah payung kecil yang dipegang Chiharu. \"Ayo pulang. Nanti roti dagingnya keburu dingin.\"" },
         "c(malu): \"Eh?! Kak {nama} nggak mengejar Kak Sera atau Kak Kazuha?\"",
         "\"Mereka berdua punya jalannya masing-masing malam ini. Lagi pula, kamu sudah menunggu dari tadi kan?\"",
         "Payung itu memang sempit. Bahu kami bersentuhan setiap kali melangkah menghindari genangan salju yang mulai membeku. Kehangatan kecil itu terasa sangat nyata.",
@@ -252,6 +255,7 @@
       "bab": {
         "judul": "Bab 3 · Retakan di Atap Sekolah",
         "label": "Bagian Ketiga",
+        "bgm": "Titik-balik",
         "durasi": 2500
       },
       "baris": [
@@ -280,7 +284,7 @@
     "bab3_a": {
       "lanjut": "bab4",
       "baris": [
-        { "tampil": { "b": null, "c": null, "a": "sedih" }, "teks": "Aku melangkah menghampiri Sera. Chiharu menatapku sebentar dengan senyum kecil yang getir, lalu mundur menutup pintu atap pelan-pelan." },
+        { "bgm": "DeepEmotion", "tampil": { "b": null, "c": null, "a": "sedih" }, "teks": "Aku melangkah menghampiri Sera. Chiharu menatapku sebentar dengan senyum kecil yang getir, lalu mundur menutup pintu atap pelan-pelan." },
         "Saat tanganku menggenggam jemari Sera yang sedingin es, bahunya bergetar hebat dan ia langsung menyandarkan dahinya di dadaku.",
         "a(sedih): \"Aku jahat ya, {nama}... Aku selalu bilang ingin kita bertiga tetap bersama. Tapi jauh di dalam hati, aku selalu ingin kamu hanya menatapku.\"",
         "\"Kamu nggak jahat, Sera,\" bisikku sambil mempererat genggaman tanganku. \"Aku juga salah karena baru sadar sekarang betapa kerasnya kamu menahan semuanya sendirian.\"",
@@ -294,7 +298,7 @@
     "bab3_b": {
       "lanjut": "bab4",
       "baris": [
-        { "bg": "ruang-musik", "tampil": { "a": null, "c": null, "b": null }, "teks": "Aku meminta maaf pada Sera dan Chiharu, lalu berlari menuruni tangga menuju ruang musik lama. Pintu kayu terbuka sedikit, dan suara tuts piano ditekan berulang-ulang dengan nada yang kacau." },
+        { "bg": "ruang-musik", "bgm": "DeepEmotion", "tampil": { "a": null, "c": null, "b": null }, "teks": "Aku meminta maaf pada Sera dan Chiharu, lalu berlari menuruni tangga menuju ruang musik lama. Pintu kayu terbuka sedikit, dan suara tuts piano ditekan berulang-ulang dengan nada yang kacau." },
         { "siapa": "b", "tampil": { "b": "sedih" }, "teks": "Kazuha duduk membungkuk di depan piano, kedua tangannya terkepal di atas tuts. Untuk pertama kalinya, pertahanannya runtuh tanpa suara." },
         "\"Sudah kubilang jangan ke sini!\" bentaknya tanpa menoleh. \"Pergi ke atap sana. Sera menunggumu. Semua orang selalu memilih orang yang hangat seperti dia.\"",
         "Aku berjalan ke samping bangku piano dan meletakkan tanganku di atas tangannya yang dingin.",
@@ -309,7 +313,7 @@
     "bab3_c": {
       "lanjut": "bab4",
       "baris": [
-        { "tampil": { "a": null, "b": null, "c": "kaget" }, "teks": "Sera berlari turun lebih dulu dengan wajah tertunduk, menyusul jejak Kazuha. Tinggal aku dan Chiharu di atap yang dingin." },
+        { "bgm": "InnerEmotion", "tampil": { "a": null, "b": null, "c": "kaget" }, "teks": "Sera berlari turun lebih dulu dengan wajah tertunduk, menyusul jejak Kazuha. Tinggal aku dan Chiharu di atap yang dingin." },
         "\"Kamu benar, Chiharu,\" kataku pelan sambil menatap pagar atap yang tertutup salju. \"Selama ini aku bersembunyi di balik kata 'menjaga suasana', padahal aku cuma pengecut.\"",
         "c(malu): \"...Eh? Aku tadi terlalu kasar ya bicaranya? Maaf, Kak, aku cuma nggak tahan lihat Kakak menyakiti diri sendiri juga.\"",
         "Chiharu menghela napas panjang, membenarkan syal kotak-kotaknya yang melilit leher. Wajahnya yang selalu tegas tiba-tiba terlihat kecil dan lelah.",
@@ -337,6 +341,7 @@
       "bab": {
         "judul": "Bab 4 · Malam Festival Musim Dingin",
         "label": "Klimaks",
+        "bgm": "SnowSchool",
         "durasi": 2500
       },
       "baris": [
@@ -346,11 +351,11 @@
         "c(senang): \"Semua beres! Mikrofon sudah dicek, lampu panggung sudah siap. Apapun yang terjadi nanti di luar sana, mainkan saja lagu terbaik kalian!\"",
         "b(biasa): \"Jangan sampai salah tempo di bagian jembatan lagu, {nama}.\"",
         "a(senang): \"Ayo, semuanya. Mari buat musim dingin ini tidak pernah terlupakan.\"",
-        { "bg": "hitam", "tampil": { "a": null, "b": null, "c": null }, "teks": "Lampu panggung padam sejenak, lalu sorot cahaya putih hangat menyala menerangi kami bertiga di tengah panggung." },
+        { "bg": "hitam", "bgm": "Titik-BalikExtra", "tampil": { "a": null, "b": null, "c": null }, "teks": "Lampu panggung padam sejenak, lalu sorot cahaya putih hangat menyala menerangi kami bertiga di tengah panggung." },
         "Begitu aku memetik akor pembuka, suara piano Kazuha masuk menyusul—jernih, kuat, dan menggetarkan seluruh ruangan. Lalu suara Sera mengalun bening, membawa lirik tentang salju yang jatuh di antara dua hati yang tak pernah sempat jujur.",
         "Di bagian klimaks lagu, seluruh ketegangan, luka, dan pengakuan yang kami tahan selama berminggu-minggu seakan meledak menjadi satu harmoni yang menyakitkan sekaligus indah.",
         "Saat nada terakhir bergetar lalu menghilang, aula sempat terdiam satu detik penuh—sebelum tepuk tangan gemuruh memenuhi ruangan.",
-        { "bg": "jalan-malam", "tampil": { "a": null, "b": null, "c": null }, "teks": "Dua jam kemudian, keramaian festival perlahan bubar. Lampion sekolah mulai dimatikan satu per satu, dan salju malam kembali turun menutupi jejak kaki para siswa." },
+        { "bg": "jalan-malam", "bgm": "InnerEmotion", "tampil": { "a": null, "b": null, "c": null }, "teks": "Dua jam kemudian, keramaian festival perlahan bubar. Lampion sekolah mulai dimatikan satu per satu, dan salju malam kembali turun menutupi jejak kaki para siswa." },
         "Di gerbang belakang yang sunyi, kami terpisah setelah merapikan alat. Namun aku tahu, jika aku tidak bergerak malam ini juga, musim dingin ini akan berakhir dengan penyesalan seumur hidup.",
         { "pilihan": [
           { "teks": "Berlari ke halaman depan tempat Sera berdiri menatap lampu salju.", "afeksi": { "a": 26 }, "ke": "bab4_a" },
@@ -364,7 +369,7 @@
     "bab4_a": {
       "lanjut": "bab5",
       "baris": [
-        { "bg": "sekolah-salju", "tampil": { "a": "biasa" }, "teks": "Aku menemukannya berdiri sendirian di dekat pohon pinus gerbang depan, masih mengenakan kardigan putih yang penuh taburan salju halus." },
+        { "bg": "sekolah-salju", "bgm": "DeepEmotion", "tampil": { "a": "biasa" }, "teks": "Aku menemukannya berdiri sendirian di dekat pohon pinus gerbang depan, masih mengenakan kardigan putih yang penuh taburan salju halus." },
         "a(kaget): \"{nama}? Kukira kamu masih di aula bersama panitia.\"",
         "\"Panggungnya sudah selesai, tapi ceritaku belum,\" jawabku sambil berhenti tepat di hadapannya. \"Sera, aku ingin berhenti berpura-pura baik-baik saja.\"",
         "a(sedih): \"...Kamu sadar kan apa artinya kalau kamu datang mencariku di sini sekarang?\"",
@@ -377,7 +382,7 @@
     "bab4_b": {
       "lanjut": "bab5",
       "baris": [
-        { "bg": "ruang-musik", "tampil": { "b": "biasa" }, "teks": "Lorong gedung lama sudah gelap total, hanya cahaya biru salju dari jendela yang menerangi ruang musik. Kazuha sedang menutup penutup piano perlahan." },
+        { "bg": "ruang-musik", "bgm": "DeepEmotion", "tampil": { "b": "biasa" }, "teks": "Lorong gedung lama sudah gelap total, hanya cahaya biru salju dari jendela yang menerangi ruang musik. Kazuha sedang menutup penutup piano perlahan." },
         "b(kaget): \"Kenapa kembali ke sini? Acaranya sudah selesai.\"",
         "\"Karena kamu belum bilang apakah kamu akan tetap pergi setelah malam ini,\" ujarku sambil berjalan mendekat ke arah piano.",
         "b(sedih): \"...Jangan membuat segalanya jadi sulit, {nama}. Jika aku tinggal, aku takut suatu hari aku harus bersaing dengan senyum seseorang yang jauh lebih hangat dariku.\"",
@@ -390,7 +395,7 @@
     "bab4_c": {
       "lanjut": "bab5",
       "baris": [
-        { "bg": "jalan-malam", "tampil": { "c": "kaget" }, "teks": "Aku berlari menyusuri jalanan malam hingga melihat syal kotak-kotak yang familier berhenti di bawah lampu penyeberangan." },
+        { "bg": "jalan-malam", "bgm": "DeepEmotion", "tampil": { "c": "kaget" }, "teks": "Aku berlari menyusuri jalanan malam hingga melihat syal kotak-kotak yang familier berhenti di bawah lampu penyeberangan." },
         "c(kaget): \"Kak {nama}?! Kenapa lari-lari begini tanpa pakai syal? Bukannya di sekolah masih ada perayaan panitia?\"",
         "\"Aku cari kamu,\" kataku sambil mengatur napas yang berubah menjadi kabut putih. \"Selama tiga minggu ini, kamu selalu memastikan semua orang bahagia... tapi nggak ada yang tanya apakah kamu sendiri kedinginan.\"",
         "c(malu): \"A-apa sih Kak... aku nggak butuh dikasihani segala, tahu!\"",
@@ -416,6 +421,7 @@
       "bab": {
         "judul": "Epilog · Di Bawah Salju Terakhir",
         "label": "Penutup",
+        "bgm": "DeepEmotion",
         "durasi": 2500
       },
       "baris": [
@@ -428,7 +434,7 @@
 
     "akhir_a": {
       "baris": [
-        { "bg": "atap-salju", "tampil": { "a": "senang" }, "teks": "Di atap sekolah yang baru saja dibuka untuk acara penghitungan tahun baru, Sera berdiri menatap gemerlap lampu kota dengan senyum yang tak lagi dibuat-buat." },
+        { "bg": "atap-salju", "bgm": "reconciliation", "tampil": { "a": "senang" }, "teks": "Di atap sekolah yang baru saja dibuka untuk acara penghitungan tahun baru, Sera berdiri menatap gemerlap lampu kota dengan senyum yang tak lagi dibuat-buat." },
         "a(senang): \"Selamat malam, {nama}. Akhirnya kita sampai juga di hari terakhir tahun ini.\"",
         "Aku melangkah ke sampingnya dan memasangkan sepasang sarung tangan rajut hangat ke tangannya yang kecil.",
         "a(malu): \"Eh, masih ingat saja kalau aku paling sering lupa bawa sarung tangan...\"",
@@ -444,7 +450,7 @@
 
     "akhir_b": {
       "baris": [
-        { "bg": "ruang-musik", "tampil": { "b": "biasa" }, "teks": "Saat siswa lain berkumpul di halaman sekolah menyambut tahun baru, kami berdua justru kembali ke tempat di mana semuanya bermula: ruang musik lama di lantai tiga." },
+        { "bg": "ruang-musik", "bgm": "reconciliation", "tampil": { "b": "biasa" }, "teks": "Saat siswa lain berkumpul di halaman sekolah menyambut tahun baru, kami berdua justru kembali ke tempat di mana semuanya bermula: ruang musik lama di lantai tiga." },
         "Tidak ada pemanas ruangan, hanya mantel musim dingin dan dua pasang napas yang berubah menjadi uap putih di depan piano tua.",
         "b(biasa): \"...Aku sudah membatalkan keberangkatan musim semi nanti. Ibuku marah besar selama tiga hari penuh.\"",
         "\"Serius?! Kazuha, kamu yakin nggak akan menyesali keputusan itu?\" tanyaku terkejut.",
@@ -460,7 +466,7 @@
 
     "akhir_c": {
       "baris": [
-        { "bg": "jalan-malam", "tampil": { "c": "senang" }, "teks": "Malam itu, kami berjalan berdua menyusuri trotoar dekat stasiun sambil memegang dua gelas cokelat panas yang mengepul di tengah udara beku." },
+        { "bg": "jalan-malam", "bgm": "reconciliation", "tampil": { "c": "senang" }, "teks": "Malam itu, kami berjalan berdua menyusuri trotoar dekat stasiun sambil memegang dua gelas cokelat panas yang mengepul di tengah udara beku." },
         "c(senang): \"Lihat, Kak! Saljunya turun lagi pas banget menjelang tengah malam!\"",
         "Chiharu berputar kecil di depanku, syal kotak-kotaknya melambai riang. Tidak ada ketegangan yang menyesakkan, tidak ada kata-kata yang harus ditebak-tebak di antara kami.",
         "c(biasa): \"Ngomong-ngomong, Kak Sera dan Kak Kazuha kelihatannya sudah mulai bicara seperti biasa lagi kemarin. Kakak nggak menyesal kan, melepas mereka berdua dan malah jalan sama adik kelas yang berisik ini?\"",
@@ -476,7 +482,7 @@
 
     "akhir_netral": {
       "baris": [
-        { "bg": "hitam", "tampil": { "a": null, "b": null, "c": null }, "teks": "Musim dingin berakhir lebih sunyi daripada saat ia datang. Tahun baru berganti tanpa ada satu pun pesan yang berani kukirim lebih dulu." },
+        { "bg": "hitam", "bgm": "InnerEmotion", "tampil": { "a": null, "b": null, "c": null }, "teks": "Musim dingin berakhir lebih sunyi daripada saat ia datang. Tahun baru berganti tanpa ada satu pun pesan yang berani kukirim lebih dulu." },
         { "bg": "sekolah-salju", "teks": "Ketika sekolah kembali dibuka di bulan Januari, halaman masih tertutup sisa salju yang mulai mencair menjadi air dingin." },
         "Sera kembali dikelilingi banyak teman dengan senyum ramahnya yang sempurna, seakan Desember kemarin hanyalah satu acara sekolah biasa.",
         "Ruang musik lama di lantai tiga kembali terkunci rapat. Kabarnya, Kazuha sudah bersiap mengikuti seleksi musik di luar kota setelah ujian akhir.",

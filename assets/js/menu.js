@@ -18,6 +18,13 @@
   const chars = baca('chars');
   const aset = baca('aset');
 
+  if (window.BGM && aset && aset.bgm && aset.bgm['main-menu']) {
+    const vol = Number(el.dataset.volume);
+    window.BGM.init(aset);
+    window.BGM.volume((Number.isFinite(vol) ? vol : 50) / 100);
+    window.BGM.play('Main-Menu');
+  }
+
   if (window.CG.has('menu', aset)) {
     el.innerHTML = `<div class="art-bg">${window.CG.html('menu', aset)}</div>`;
     return;

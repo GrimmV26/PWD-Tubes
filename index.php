@@ -24,10 +24,11 @@ $afeksi     = afeksi_map($uid);
 $chars      = story_karakter();
 $adaProgres = array_sum($afeksi) > 0;
 
+$cfgMenu     = config_aktif($uid);
 $judul      = 'Beranda';
 $halaman    = 'beranda';
 $wrap_class = 'wrap-menu';
-$head_js    = ['assets/js/cg.js', 'assets/js/sprite.js', 'assets/js/menu.js'];
+$head_js    = ['assets/js/cg.js', 'assets/js/sprite.js', 'assets/js/bgm.js', 'assets/js/menu.js'];
 require __DIR__ . '/includes/header.php';
 ?>
 <section class="menu-omori">
@@ -54,6 +55,7 @@ require __DIR__ . '/includes/header.php';
 
     <div class="menu-art" id="menu-art" aria-hidden="true"
          data-chars="<?= e(json_encode($chars, JSON_UNESCAPED_UNICODE)) ?>"
-         data-aset="<?= e(json_encode(aset_manifest(), JSON_UNESCAPED_UNICODE)) ?>"></div>
+         data-aset="<?= e(json_encode(aset_manifest(), JSON_UNESCAPED_UNICODE)) ?>"
+         data-volume="<?= (int)($cfgMenu['volume'] ?? 50) ?>"></div>
 </section>
 <?php require __DIR__ . '/includes/footer.php'; ?>
