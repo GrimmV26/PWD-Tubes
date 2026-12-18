@@ -1,4 +1,5 @@
 <?php
+// Gerbang login player sebelum masuk ke title screen atau lanjutin rute
 require_once __DIR__ . '/../includes/bootstrap.php';
 
 if (current_user()) {
@@ -8,6 +9,7 @@ if (current_user()) {
 $errors   = [];
 $username = '';
 
+// Proses form login dengan CSRF check & rate-limit anti-bruteforce
 if (is_post()) {
     csrf_verify();
     $username = post('username');

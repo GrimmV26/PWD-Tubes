@@ -1,4 +1,6 @@
 <?php
+// Generator skema tabel (support MySQL & SQLite biar instalasi gampang)
+
 function schema_statements(string $driver): array
 {
     $sqlite = ($driver === 'sqlite');

@@ -1,4 +1,5 @@
 <?php
+// Halaman daftar akun baru (bikin profile player + auto-seed afeksi & preset awal)
 require_once __DIR__ . '/../includes/bootstrap.php';
 
 if (current_user()) {
@@ -8,6 +9,7 @@ if (current_user()) {
 $errors = [];
 $old    = ['username' => '', 'nama' => ''];
 
+// Validasi registrasi akun baru lalu langsung login ke beranda
 if (is_post()) {
     csrf_verify();
     $old['username'] = post('username');

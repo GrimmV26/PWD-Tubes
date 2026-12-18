@@ -1,4 +1,5 @@
 <?php
+// Stage utama permainan VN (muat save slot / New Game, render panggung, textbox, & modal in-game)
 require_once __DIR__ . '/../includes/bootstrap.php';
 $user = require_login();
 $uid  = (int)$user['id'];
@@ -6,6 +7,7 @@ $story = story();
 
 $init = ['scene' => $story['mulai'], 'idx' => 0, 'snapshot' => null, 'slotId' => null, 'label' => null];
 
+// Tentukan titik start: load dari slot tertentu, Continue save terbaru, atau New Game (reset afeksi)
 $row = null;
 if (isset($_GET['slot'])) {
     $row = one('SELECT * FROM savedata WHERE id = ? AND user_id = ?', [(int)$_GET['slot'], $uid]);
@@ -44,6 +46,7 @@ if ($row) {
     ];
 }
 
+// Paket data awal (script cerita, afeksi, config, & manifest aset) buat dilempar ke vn.js
 $cfg     = config_aktif($uid);
 $presets = all('SELECT id, nama FROM konfigurasi WHERE user_id = ? ORDER BY id', [$uid]);
 
@@ -71,6 +74,7 @@ $layout  = 'game';
 $head_js = ['assets/js/cg.js', 'assets/js/sprite.js', 'assets/js/bgm.js', 'assets/js/vn.js'];
 require __DIR__ . '/../includes/header.php';
 ?>
+<!-- Panggung visual novel: background, salju, sprite tachie, CG layer, HUD, dan dialogue box -->
 <div id="stage" class="stage">
     <div id="bg" class="bg"></div>
     <canvas id="snow" aria-hidden="true"></canvas>
@@ -118,6 +122,7 @@ require __DIR__ . '/../includes/header.php';
     </div>
 </div>
 
+<!-- Modal in-game: Save Slot, Backlog/History teks, dan Pause Menu -->
 <div id="modal-save" class="modal no-advance" hidden>
     <div class="modal-card glass">
         <h2 class="card-title">Simpan permainan</h2>

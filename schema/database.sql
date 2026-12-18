@@ -1,6 +1,8 @@
+-- Skema database MySQL buat nyimpen akun player, love meter, save slot, dan config preset
 CREATE DATABASE IF NOT EXISTS `yuki_vn` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE `yuki_vn`;
 
+-- Tabel akun player & nama MC (Main Character) yang dipanggil di dialog
 CREATE TABLE IF NOT EXISTS users (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   username VARCHAR(30) NOT NULL UNIQUE,
@@ -9,6 +11,7 @@ CREATE TABLE IF NOT EXISTS users (
   created_at DATETIME NOT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Tabel affection / love meter tiap heroine buat nentuin route ending
 CREATE TABLE IF NOT EXISTS afeksi (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   user_id INT UNSIGNED NOT NULL,
@@ -20,6 +23,7 @@ CREATE TABLE IF NOT EXISTS afeksi (
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Tabel save/load slot lengkap sama snapshot state terakhir di scene
 CREATE TABLE IF NOT EXISTS savedata (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   user_id INT UNSIGNED NOT NULL,
@@ -34,6 +38,7 @@ CREATE TABLE IF NOT EXISTS savedata (
   FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
+-- Tabel preset config player (text speed, auto-read, font, volume BGM, tema)
 CREATE TABLE IF NOT EXISTS konfigurasi (
   id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
   user_id INT UNSIGNED NOT NULL,

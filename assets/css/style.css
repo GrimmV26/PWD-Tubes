@@ -1,3 +1,4 @@
+/* Palet tema VN (Malam Salju, Senja Musim Dingin, & Fajar Putih) */
 :root,
 [data-tema="malam"] {
   --bg1: #0a1126;
@@ -72,6 +73,7 @@
   --sk-track: #ccd6ee;
 }
 
+/* Reset dasar & background langit gradien */
 *,
 *::before,
 *::after {
@@ -163,6 +165,7 @@ p {
   color: var(--accent);
 }
 
+/* Langit malam, bulan, kanvas salju, & posisi toast notif */
 .sky {
   position: fixed;
   inset: 0;
@@ -203,6 +206,7 @@ p {
   z-index: 900;
 }
 
+/* Override ukuran tombol sakuga-vfx buat choice branch, toolbar, & slider */
 sakuga-button {
   margin: 0 8px 8px 0;
 }
@@ -236,6 +240,7 @@ sakuga-toast::part(toast) {
   width: min(340px, calc(100vw - 48px));
 }
 
+/* Topbar navigasi aplikasi & badge nama MC */
 .topbar {
   position: sticky;
   top: 0;
@@ -338,6 +343,7 @@ sakuga-toast::part(toast) {
   color: var(--accent2);
 }
 
+/* Kartu glassmorphism, typography judul, & halaman login/register */
 .wrap {
   position: relative;
   z-index: 2;
@@ -431,7 +437,10 @@ sakuga-toast::part(toast) {
   margin-top: 26px;
 }
 
-.menu-stack > sakuga-button {
+.menu-stack>
+
+/* Override ukuran tombol sakuga-vfx buat choice branch, toolbar, & slider */
+sakuga-button {
   margin-bottom: 18px;
 }
 
@@ -476,6 +485,7 @@ sakuga-toast::part(toast) {
   margin-bottom: 5px;
 }
 
+/* Layout CRUD (Savedata, Afeksi, Konfigurasi), love meter bar, & chip karakter */
 .page-head {
   display: flex;
   justify-content: space-between;
@@ -671,6 +681,7 @@ sakuga-toast::part(toast) {
   transition: width .7s cubic-bezier(.2, .9, .3, 1);
 }
 
+/* Input form, pemilih tema warna, toggle switch salju, & kotak pratinjau dialog */
 .form {
   display: grid;
   gap: 16px;
@@ -685,7 +696,7 @@ sakuga-toast::part(toast) {
   min-width: 0;
 }
 
-.field > span,
+.field>span,
 .field legend {
   font-size: 13px;
   font-weight: 800;
@@ -878,16 +889,16 @@ select option {
   transition: transform .25s cubic-bezier(.3, 1.6, .5, 1);
 }
 
-.switch input:checked + .track {
+.switch input:checked+.track {
   background: var(--sk-pri);
 }
 
-.switch input:checked + .track::after {
+.switch input:checked+.track::after {
   transform: translateX(22px);
   background: var(--sk-ink);
 }
 
-.switch input:focus-visible + .track {
+.switch input:focus-visible+.track {
   outline: 2px solid var(--sk-acc);
   outline-offset: 2px;
 }
@@ -919,6 +930,7 @@ select option {
   line-height: 1.8;
 }
 
+/* Stage utama Visual Novel: BG layer, efek vignette, & sprite/tachie karakter */
 body.layout-game {
   overflow: hidden;
   background: #05070f;
@@ -1030,6 +1042,7 @@ body.layout-game {
   margin-left: calc(88vh * 360 / 560 / -2);
 }
 
+/* HUD chapter & love meter + notif floater afeksi + toolbar kontrol (Save/Log/Auto/Skip/Menu) */
 .hud {
   position: absolute;
   z-index: 8;
@@ -1084,10 +1097,12 @@ body.layout-game {
     opacity: 0;
     transform: translateY(8px) scale(.9);
   }
+
   15% {
     opacity: 1;
     transform: none;
   }
+
   100% {
     opacity: 0;
     transform: translateY(-36px);
@@ -1107,10 +1122,14 @@ body.layout-game {
   cursor: default;
 }
 
-.toolbar sakuga-button {
+.toolbar
+
+/* Override ukuran tombol sakuga-vfx buat choice branch, toolbar, & slider */
+sakuga-button {
   margin: 0 6px 6px 0;
 }
 
+/* Dialogue box, namebox pembicara, indikator klik lanjut, & overlay Choice Branch */
 .textbox {
   position: absolute;
   z-index: 6;
@@ -1190,6 +1209,7 @@ body.layout-game {
   cursor: default;
 }
 
+/* Chapter Card / Splash pembuka bab, Event CG layer, & layar Tamat (Ending) */
 .chapter {
   position: absolute;
   inset: 0;
@@ -1276,12 +1296,15 @@ body.layout-game {
   0% {
     opacity: 0;
   }
+
   18% {
     opacity: 1;
   }
+
   78% {
     opacity: 1;
   }
+
   100% {
     opacity: 0;
   }
@@ -1317,6 +1340,7 @@ body.layout-game {
   }
 }
 
+/* Modal in-game (Save Slot, Backlog/History teks, Pause Menu) & dialog konfirmasi */
 .modal {
   position: fixed;
   inset: 0;
@@ -1380,7 +1404,10 @@ body.layout-game {
   white-space: nowrap;
 }
 
-.slot-list li sakuga-button {
+.slot-list li
+
+/* Override ukuran tombol sakuga-vfx buat choice branch, toolbar, & slider */
+sakuga-button {
   margin: 0 6px 0 0;
   flex: none;
 }
@@ -1410,12 +1437,13 @@ body.layout-game {
   z-index: 1100;
 }
 
+/* Title screen split ala VN klasik: menu tombol kiri & key visual heroine kanan */
 .wrap-menu {
   max-width: none;
   padding: 0;
 }
 
-.wrap-menu > .alert {
+.wrap-menu>.alert {
   margin: 16px clamp(16px, 4vw, 32px) 0;
 }
 
@@ -1445,17 +1473,20 @@ body.layout-game {
   margin: 0;
 }
 
-.menu-omori .menu-stack > sakuga-button {
+.menu-omori .menu-stack>
+
+/* Override ukuran tombol sakuga-vfx buat choice branch, toolbar, & slider */
+sakuga-button {
   display: block;
   width: min(100%, 280px);
   margin: 0 0 clamp(18px, 4vh, 34px);
 }
 
-.menu-omori .menu-stack > sakuga-button::part(button) {
+.menu-omori .menu-stack>sakuga-button::part(button) {
   width: 100%;
 }
 
-.menu-omori .menu-stack > sakuga-button:nth-child(2) {
+.menu-omori .menu-stack>sakuga-button:nth-child(2) {
   margin-left: 8px;
 }
 
@@ -1510,6 +1541,7 @@ body.layout-game {
   height: 72%;
 }
 
+/* Penyesuaian layout responsif buat layar HP/tablet & mode reduced-motion */
 @media (max-width: 860px) {
   .menu-omori {
     grid-template-columns: 1fr;
@@ -1523,6 +1555,7 @@ body.layout-game {
   }
 }
 
+/* Penyesuaian layout responsif buat layar HP/tablet & mode reduced-motion */
 @media (max-width: 860px) {
   .hero {
     grid-template-columns: 1fr;
@@ -1538,6 +1571,7 @@ body.layout-game {
     position: static;
   }
 
+  /* Topbar navigasi aplikasi & badge nama MC */
   .topbar {
     flex-wrap: wrap;
     gap: 8px 16px;
@@ -1578,6 +1612,7 @@ body.layout-game {
     justify-content: flex-start;
   }
 
+  /* HUD chapter & love meter + notif floater afeksi + toolbar kontrol (Save/Log/Auto/Skip/Menu) */
   .hud {
     top: 10px;
     max-width: 90vw;
@@ -1587,6 +1622,7 @@ body.layout-game {
     display: none;
   }
 
+  /* Dialogue box, namebox pembicara, indikator klik lanjut, & overlay Choice Branch */
   .textbox {
     bottom: 10px;
     padding-top: 34px;
@@ -1595,6 +1631,8 @@ body.layout-game {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
+  /* Reset dasar & background langit gradien */
   *,
   *::before,
   *::after {

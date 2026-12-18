@@ -1,6 +1,8 @@
 <?php
+// Bootstrap utama: nyalain session player dan muat semua modul inti VN
 require_once __DIR__ . '/../config/config.php';
 
+// Setup cookie session aman biar progres login nggak gampang bocor
 if (session_status() === PHP_SESSION_NONE) {
     session_set_cookie_params([
         'lifetime' => 0,

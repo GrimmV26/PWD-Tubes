@@ -1,5 +1,7 @@
 <?php
+// Koneksi PDO & helper query singkat buat ngolah save slot, afeksi, dan config
 
+// Singleton koneksi database (otomatis pilih MySQL atau SQLite sesuai config)
 function db(): PDO{
     static $pdo = null;
     if ($pdo instanceof PDO) {
@@ -25,25 +27,30 @@ function db(): PDO{
     return $pdo;
 }
 
+// Jalanin prepared statement biar aman dari SQL injection
 function q(string $sql, array $params = []): PDOStatement{
     $st = db()->prepare($sql);
     $st->execute($params);
     return $st;
 }
 
+// Ambil semua baris hasil query
 function all(string $sql, array $params = []): array{
     return q($sql, $params)->fetchAll();
 }
 
+// Ambil satu baris aja (biasanya buat cek satu slot atau satu preset)
 function one(string $sql, array $params = []): ?array{
     $row = q($sql, $params)->fetch();
     return $row ?: null;
 }
 
+// Ambil satu nilai kolom tunggal (kayak COUNT atau id)
 function val(string $sql, array $params = []){
     return q($sql, $params)->fetchColumn();
 }
 
+// Halaman darurat kalau database belum dinyalain atau belum di-import
 function db_error_page(string $detail): void{
     http_response_code(500);
     echo '<!doctype html><meta charset="utf-8"><title>Database belum siap</title>'

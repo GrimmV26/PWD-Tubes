@@ -1,7 +1,9 @@
 <?php
+// Parser & validator naskah story.json (biar writer nggak pusing kalau ada typo script)
 
 const CERITA_JSON = __DIR__ . '/../data/story.json';
 
+// Bersihin komentar gaya JS & trailing comma di story.json sebelum di-parse PHP
 function cerita_bersihkan(string $raw): string
 {
     $raw = (string)preg_replace('/^\xEF\xBB\xBF/', '', $raw);
@@ -74,6 +76,7 @@ function cerita_bersihkan(string $raw): string
     return $out;
 }
 
+// Halaman debugger interaktif kalau JSON-nya rusak (nunjukin baris yang error)
 function cerita_halaman_galat(string $pesan, ?string $teks): void
 {
     $api = strpos((string)($_SERVER['SCRIPT_NAME'] ?? ''), '/api/') !== false;
@@ -188,6 +191,7 @@ HTML;
     exit;
 }
 
+// Muat data/story.json dari disk lalu langsung normalisasi strukturnya
 function cerita_muat(): array
 {
     if (is_file(CERITA_JSON)) {
@@ -206,6 +210,7 @@ function cerita_muat(): array
     return [];
 }
 
+// Buang key berawalan "_" yang cuma dipakai buat catatan writer / draf
 function cerita_tanpa_catatan(array $a): array
 {
     foreach ($a as $k => $_) {
@@ -216,6 +221,7 @@ function cerita_tanpa_catatan(array $a): array
     return $a;
 }
 
+// Validasi hex warna namebox karakter biar CSS nggak berantakan
 function cerita_warna($v, string $bawaan): string
 {
     if (is_string($v) && preg_match('/^#[0-9a-fA-F]{3,8}$/', $v)) {
@@ -224,6 +230,7 @@ function cerita_warna($v, string $bawaan): string
     return $bawaan;
 }
 
+// Ubah format shorthand script "a(senang): Teks" atau "aku: Teks" jadi objek baris VN
 function cerita_baris_teks(string $s, array $karakter): array
 {
     if (preg_match('/^\s*([A-Za-z0-9_-]+)(?:\(([A-Za-z0-9_-]+)\))?\s*:\s*(.+)$/su', $s, $m)) {
@@ -243,6 +250,7 @@ function cerita_baris_teks(string $s, array $karakter): array
     return ['teks' => $s];
 }
 
+// Normalisasi seluruh array baris dalam satu scene (teks biasa, dialog, pilihan)
 function cerita_baris($baris, array $karakter): array
 {
     $out = [];
@@ -270,6 +278,7 @@ function cerita_baris($baris, array $karakter): array
     return $out;
 }
 
+// Rapihin struktur karakter, daftar chapter, dan seluruh scene biar siap dimakan engine
 function cerita_normalisasi(array $d): array
 {
     $karakter = [];
@@ -383,6 +392,7 @@ function cerita_normalisasi(array $d): array
     ];
 }
 
+// Kumpulin semua node tujuan loncat dari sebuah baris (ke, choice branch, cek_afeksi)
 function cerita_tujuan_baris(array $b): array
 {
     $t = [];
@@ -407,6 +417,7 @@ function cerita_tujuan_baris(array $b): array
     return $t;
 }
 
+// Linter naskah buat cek broken link, sprite/CG/BGM hilang, dan dead-end route
 function cerita_periksa(array $s, array $aset): array
 {
     $galat = [];

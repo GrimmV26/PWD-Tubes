@@ -1,4 +1,5 @@
 <?php
+// Kerangka header global (topbar menu, tema visual, efek salju, dan flash toast)
 $layout  = $layout ?? 'app';
 $halaman = $halaman ?? '';
 $head_js = $head_js ?? [];
@@ -36,7 +37,9 @@ foreach (flash_pull() as $f) {
 <canvas id="snow" aria-hidden="true"></canvas>
 <?php endif; ?>
 
-<?php if ($layout === 'app' && $user): ?>
+<?php
+// Topbar navigasi utama (cuma tampil di mode aplikasi/menu, disembunyiin pas lagi in-game)
+if ($layout === 'app' && $user): ?>
 <header class="topbar">
     <a class="brand" href="<?= e(url('index.php')) ?>">
         <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round" fill="none"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.8L12 6.3l2.5-2.5M9.5 20.2L12 17.7l2.5 2.5"/></g></svg>

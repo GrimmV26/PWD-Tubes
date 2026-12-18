@@ -1,3 +1,4 @@
+// Renderer Background & Event CG (Computer Graphics) di panggung VN
 (() => {
   'use strict';
 

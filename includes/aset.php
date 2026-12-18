@@ -1,5 +1,7 @@
 <?php
+// Pemindai aset VN otomatis (tachie/sprite, CG, BGM, dan splash chapter)
 
+// Scan isi folder aset pakai regex dan ambil timestamp buat cache-busting
 function aset_pindai(string $dir, string $pola): array
 {
     $abs = __DIR__ . '/../' . $dir;
@@ -21,6 +23,7 @@ function aset_pindai(string $dir, string $pola): array
     return $out;
 }
 
+// Kumpulin manifest semua aset yang siap dipanggil dari story.json
 function aset_manifest(): array
 {
     $ext = 'png|webp|gif|jpe?g';

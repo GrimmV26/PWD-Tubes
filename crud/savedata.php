@@ -1,4 +1,5 @@
 <?php
+// Modul CRUD Save/Load Slot (kelola slot simpanan, loncat awal chapter, label, & catatan rute)
 require_once __DIR__ . '/../includes/bootstrap.php';
 $user = require_login();
 $uid  = (int)$user['id'];
@@ -9,6 +10,7 @@ $daftarBab = story()['daftar_bab'];
 $errors    = [];
 $form      = ['id' => 0, 'label' => '', 'adegan' => reset($daftarBab), 'catatan' => ''];
 
+// Validasi form slot save (cek panjang label, keabsahan chapter, & catatan)
 function validasi_save(array $f, array $daftarBab): array
 {
     $err = [];
@@ -24,6 +26,7 @@ function validasi_save(array $f, array $daftarBab): array
     return $err;
 }
 
+// Proses create, update posisi/label, atau delete slot savedata
 if (is_post()) {
     csrf_verify();
     $aksi = post('aksi');
@@ -94,6 +97,7 @@ if (is_post()) {
     }
 }
 
+// Render daftar save slot lengkap dengan chip afeksi snapshot masing-masing
 $mode  = $form['id'] ? 'ubah' : 'tambah';
 $saves = all('SELECT * FROM savedata WHERE user_id = ? ORDER BY updated_at DESC, id DESC', [$uid]);
 

@@ -1,3 +1,4 @@
+// Utilitas UI global VN: partikel salju canvas, confirm box, intercept form, & flash toast
 (() => {
   'use strict';
 
@@ -5,6 +6,7 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const IMPACT_MS = 420;
 
+  // Efek partikel salju musim dingin pakai canvas (bisa stop/resume sesuai preset config)
   const Snow = {
     start(canvas, opts = {}) {
       if (!canvas || reduceMotion) {
@@ -92,6 +94,7 @@
   };
   window.Snow = Snow;
 
+  // Dialog konfirmasi kustom sebelum hapus save slot / reset afeksi New Game
   function confirmBox(message) {
     return new Promise((resolve) => {
       const wrap = document.createElement('div');
@@ -133,6 +136,7 @@
   }
   window.confirmBox = confirmBox;
 
+  // Handler tombol navigasi [data-href] biar nunggu animasi sakuga-button selesai dulu
   document.addEventListener('click', async (ev) => {
     const el = ev.target.closest && ev.target.closest('[data-href]');
     if (!el || el.hasAttribute('disabled') || el._going) {
@@ -157,6 +161,7 @@
     }
   });
 
+  // Tunda submit form .fx-form sebentar biar efek visual tombol sempat meledak
   document.addEventListener('submit', async (ev) => {
     const form = ev.target;
     if (!(form instanceof HTMLFormElement) || !form.classList.contains('fx-form') || form._go) {
@@ -179,6 +184,7 @@
     form.submit();
   });
 
+  // Tampilin antrean notif toast dari PHP flash session
   async function showFlash() {
     const list = Array.isArray(window.__FLASH) ? window.__FLASH : [];
     const toast = document.getElementById('toast');
@@ -192,6 +198,7 @@
     }
   }
 
+  // Inisialisasi salju halaman menu, toast, & modal ganti nama MC (Main Character)
   document.addEventListener('DOMContentLoaded', () => {
     const body = document.body;
     if (body.dataset.salju === '1' && !body.classList.contains('layout-game')) {

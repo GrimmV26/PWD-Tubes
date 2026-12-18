@@ -1,3 +1,4 @@
+// Core Engine Visual Novel: jalankan script, typewriter dialog, choice branch, save/load, & ending
 (() => {
   'use strict';
 
@@ -52,6 +53,7 @@
   let cfg = norm(D.cfg);
   let snow = null;
 
+  // Terapin preset config aktif (tema, volume BGM, ukuran font, dan partikel salju)
   function applyConfig(c) {
     cfg = norm(c);
     document.body.dataset.tema = cfg.tema;
@@ -70,6 +72,7 @@
     }
   }
 
+  // Efek suara UI sintetis via Web Audio API (tick teks, chime pilihan, save chime, love up)
   const Sfx = (() => {
     let ctx = null;
     let unlocked = false;
@@ -147,7 +150,7 @@
     let j = null;
     try {
       j = await r.json();
-    } catch (_) {}
+    } catch (_) { }
     if (!r.ok || !j || !j.ok) {
       throw new Error((j && j.error) || 'Permintaan gagal (' + r.status + ')');
     }
@@ -161,6 +164,7 @@
     }
   };
 
+  // State runtime VN yang ikut disimpan di snapshot (scene, baris, afeksi, flags, backlog)
   const zero = () => Object.fromEntries(Object.keys(CH).map((k) => [k, 0]));
   const st = {
     scene: S.mulai,
@@ -211,6 +215,7 @@
     })),
   });
 
+  // Ganti background (BG) dengan crossfade halus antar lokasi
   function setBg(key, instant) {
     key = key || null;
     if (key === st.bg && el.bg.children.length) {
@@ -231,6 +236,7 @@
     setTimeout(() => old.forEach((n) => n.remove()), 1150);
   }
 
+  // Tampilkan atau tutup Event CG spesial di atas layer sprite karakter
   function setCg(key, instant) {
     key = key ? String(key) : null;
     if (key === st.cg && (!key || el.cg.children.length)) {
@@ -294,6 +300,7 @@
     st.pos[id] = p;
   }
 
+  // Update pose & ekspresi tachie karakter di stage (kiri/tengah/kanan + highlight yang lagi ngomong)
   const chEls = {};
   function renderChars(speaker) {
     for (const id of Object.keys(CH)) {
@@ -364,9 +371,10 @@
   let syncT = 0;
   const queueSync = () => {
     clearTimeout(syncT);
-    syncT = setTimeout(() => api('afeksi', { afeksi: st.afeksi }).catch(() => {}), 500);
+    syncT = setTimeout(() => api('afeksi', { afeksi: st.afeksi }).catch(() => { }), 500);
   };
 
+  // Naik-turunin skor afeksi karakter + munculin notif floater love meter & auto-sync DB
   function addAfeksi(delta) {
     let changed = false;
     let up = false;
@@ -415,6 +423,7 @@
     }
   }
 
+  // Efek ketik (typewriter) buat dialog karakter, MC ("aku"), maupun narasi
   function showText(line) {
     const sp = line.siapa && CH[line.siapa] ? CH[line.siapa] : null;
     if (line.siapa && !CH[line.siapa]) {
@@ -468,6 +477,7 @@
     console.error('[story]', msg);
   }
 
+  // Tampilkan Chapter Card / Splash pembuka tiap bab baru
   async function chapterCard(sc) {
     const title = sc.bab;
     const info = obj(sc.bab_info);
@@ -507,6 +517,7 @@
     step();
   }
 
+  // Penentu route ending otomatis berdasarkan nilai affection tertinggi
   function pickByAfeksi(map) {
     let best = null;
     let bestV = 0;
@@ -547,6 +558,7 @@
     }
   }
 
+  // Eksekutor satu baris script VN (BG, CG, BGM, sprite, flags, afeksi, pilihan, atau loncat scene)
   function exec(line) {
     if (line.bg !== undefined) {
       setBg(line.bg);
@@ -637,6 +649,7 @@
     step();
   }
 
+  // Render tombol Choice Branch di tengah layar dan tunggu player milih rute
   function showChoices(line) {
     ui.waiting = true;
     clearTimeout(ui.autoTimer);
@@ -683,6 +696,7 @@
     step();
   });
 
+  // Layar Tamat / Ending screen + rekap skor afeksi akhir ke server
   function finish(name) {
     ui.ended = true;
     ui.waiting = false;
@@ -694,9 +708,10 @@
       `<span class="chip" style="--c:${esc(c.warna)}"><i></i>${esc(c.nama)} <b>${st.afeksi[id] || 0}</b></span>`
     ).join('') + '</div>';
     el.ending.hidden = false;
-    api('afeksi', { afeksi: st.afeksi }).catch(() => {});
+    api('afeksi', { afeksi: st.afeksi }).catch(() => { });
   }
 
+  // Kontrol mode Auto-Read & Fast Skip teks
   function setAuto(v) {
     ui.auto = v;
     $('btn-auto').classList.toggle('on', v);
@@ -720,6 +735,7 @@
     }
   }
 
+  // Modal in-game: Save/Load slot, Backlog riwayat dialog, & Pause Menu
   const modals = ['modal-save', 'modal-log', 'modal-menu'].map($);
   function openModal(m) {
     ui.modal = true;
@@ -882,6 +898,7 @@
     }
   });
 
+  // Preload semua aset CG, splash, dan sprite biar transisi scene nggak nge-blink
   function preload(aset) {
     const urls = [
       ...Object.values(obj(aset && aset.cg)),
@@ -894,6 +911,7 @@
     });
   }
 
+  // Entry point stage: restore snapshot kalau Load Game atau mulai fresh dari Prolog
   function start() {
     if (window.BGM) {
       window.BGM.init(D.aset);

@@ -1,10 +1,12 @@
 <?php
+// Endpoint JSON in-game buat auto-sync afeksi, save/load slot, dan ganti preset config
 
 require_once __DIR__ . '/../includes/bootstrap.php';
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
 
+// Helper kirim respons JSON standar ke engine JS
 function json_out(array $data, int $code = 200): void
 {
     http_response_code($code);
@@ -34,6 +36,7 @@ if (!is_array($in)) {
 
 $aksi = (string)($in['aksi'] ?? '');
 
+// Sanitasi state snapshot dari browser (afeksi, flags, bg, cg, bgm, sprite, backlog) biar aman sebelum masuk DB
 function bersihkan_snapshot($s): array
 {
     $s = is_array($s) ? $s : [];

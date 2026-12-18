@@ -1,3 +1,4 @@
+// Renderer Sprite / Tachie karakter lengkap sama mapping ekspresinya
 (() => {
   'use strict';
 

@@ -1,11 +1,14 @@
 <?php
+// Jembatan data cerita, affection meter, dan preset config player ke database
 
+// Daftar palet tema VN yang bisa dipilih player di menu Konfigurasi
 const TEMA_LIST = [
     'malam' => 'Malam Salju',
     'senja' => 'Senja Musim Dingin',
     'fajar' => 'Fajar Putih',
 ];
 
+// Muat dan cache isi story.json selama satu request
 function story(): array
 {
     static $s = null;
@@ -15,17 +18,20 @@ function story(): array
     return $s;
 }
 
+// Ambil daftar heroine / karakter utama dari naskah
 function story_karakter(): array
 {
     return story()['karakter'];
 }
 
+// Ambil judul chapter buat label di daftar savedata
 function story_judul_adegan(string $id): string
 {
     $a = story()['adegan'][$id] ?? null;
     return $a ? ($a['bab'] ?? $id) : $id;
 }
 
+// Ambil peta skor afeksi player saat ini (default 0 untuk karakter yang belum ada)
 function afeksi_map(int $uid): array
 {
     $map = [];
@@ -40,6 +46,7 @@ function afeksi_map(int $uid): array
     return $map;
 }
 
+// Simpan skor afeksi tiap karakter ke DB (dikunci di rentang 0-100)
 function afeksi_simpan_map(int $uid, array $map): void
 {
     $chars = story_karakter();
@@ -56,6 +63,7 @@ function afeksi_simpan_map(int $uid, array $map): void
     }
 }
 
+// Reset seluruh skor afeksi ke 0 pas player pilih "Mulai Baru"
 function afeksi_reset(int $uid): void
 {
     $zero = [];
@@ -63,6 +71,7 @@ function afeksi_reset(int $uid): void
     afeksi_simpan_map($uid, $zero);
 }
 
+// Render chip indikator afeksi mini buat halaman Savedata & Ending
 function afeksi_chips(array $map): string
 {
     $html = '<div class="chips">';
@@ -73,6 +82,7 @@ function afeksi_chips(array $map): string
     return $html . '</div>';
 }
 
+// Setelan standar config VN buat player baru (text speed, auto-delay, volume, dll)
 function config_defaults(): array
 {
     return [
@@ -81,6 +91,7 @@ function config_defaults(): array
     ];
 }
 
+// Ambil preset konfigurasi yang lagi aktif (bikin otomatis kalau belum punya)
 function config_aktif(int $uid): array
 {
     $row = one('SELECT * FROM konfigurasi WHERE user_id = ? AND aktif = 1 ORDER BY id LIMIT 1', [$uid]);
@@ -95,6 +106,7 @@ function config_aktif(int $uid): array
     return $row;
 }
 
+// Inisialisasi afeksi 0 & preset awal begitu akun baru berhasil register
 function seed_user_defaults(int $uid): void
 {
     afeksi_simpan_map($uid, array_fill_keys(array_keys(story_karakter()), 0));

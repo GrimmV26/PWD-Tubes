@@ -1,4 +1,5 @@
 <?php
+// Penutup halaman global + modal ganti nama MC (Main Character) dan container toast
 $__toasts = $__toasts ?? [];
 $layout   = $layout ?? 'app';
 $user     = $user ?? null;
@@ -9,6 +10,7 @@ if ($layout === 'app' && $user):
     $backPage = in_array($curScript, $allowedBack, true) ? $curScript : 'index.php';
 ?>
 </main>
+<!-- Modal ganti nama protagonis yang muncul dari tombol "Ganti nama" di topbar -->
 <div id="modal-nama" class="modal" hidden>
     <div class="modal-card glass" role="dialog" aria-modal="true" aria-labelledby="modal-nama-title">
         <h2 id="modal-nama-title" class="card-title">Ganti nama protagonis</h2>

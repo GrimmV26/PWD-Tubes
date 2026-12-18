@@ -1,4 +1,5 @@
 <?php
+// Modul CRUD Config Preset (atur text speed, auto-read delay, font, volume BGM, tema, & efek salju)
 require_once __DIR__ . '/../includes/bootstrap.php';
 $user = require_login();
 $uid  = (int)$user['id'];
@@ -10,6 +11,7 @@ $form   = config_defaults() + ['id' => 0];
 $form['nama']  = '';
 $form['aktif'] = 0;
 
+// Ambil input form preset sambil clamp angka slider biar tetep di batas aman
 function baca_form(): array
 {
     return [
@@ -24,6 +26,7 @@ function baca_form(): array
     ];
 }
 
+// Validasi nama preset & pilihan tema warna
 function validasi_config(array $f): array
 {
     $err = [];
@@ -36,6 +39,7 @@ function validasi_config(array $f): array
     return $err;
 }
 
+// Proses tambah, edit, aktifkan preset, atau hapus (minimal wajib nyisain 1 preset aktif)
 if (is_post()) {
     csrf_verify();
     $aksi = post('aksi');

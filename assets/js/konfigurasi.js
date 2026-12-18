@@ -1,3 +1,4 @@
+// Live preview text speed, ukuran font, & tema warna di halaman Konfigurasi
 (() => {
   'use strict';
 

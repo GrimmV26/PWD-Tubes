@@ -1,4 +1,5 @@
 <?php
+// Modul CRUD Affection / Love Meter (skor afeksi cuma naik-turun lewat pilihan cerita, di sini buat pantau & kasih catatan)
 require_once __DIR__ . '/../includes/bootstrap.php';
 $user = require_login();
 $uid  = (int)$user['id'];
@@ -7,6 +8,7 @@ $chars  = story_karakter();
 $errors = [];
 $form   = ['id' => 0, 'karakter' => '', 'nilai' => 0, 'catatan' => ''];
 
+// Handle tambah/ubah catatan atau reset data afeksi karakter (nilai skor tetep dikunci server)
 if (is_post()) {
     csrf_verify();
     $aksi = post('aksi');
@@ -70,6 +72,7 @@ if (is_post()) {
     }
 }
 
+// Susun kartu affection meter tiap heroine diurutin dari skor paling tinggi
 $mode   = $form['id'] ? 'ubah' : 'tambah';
 $rows   = all('SELECT * FROM afeksi WHERE user_id = ? ORDER BY nilai DESC, id', [$uid]);
 $terisi = array_column($rows, 'karakter');

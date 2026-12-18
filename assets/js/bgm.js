@@ -1,3 +1,4 @@
+// Pengatur BGM (Background Music) VN: loop mulus + crossfade antar track
 (() => {
   'use strict';
 
@@ -7,11 +8,13 @@
   let cur = null;
   let pending = null;
 
+  // Helper transisi volume fade-in / fade-out antar track BGM
   const fade = (a, to, ms, done) => {
     const from = a.volume;
     const t0 = performance.now();
     clearInterval(a._fade);
-    a._fade = setInterval(() => {
+    a._fade = setInterval// Pengatur BGM (Background Music) VN: loop mulus + crossfade antar track
+(() => {
       const k = Math.min(1, (performance.now() - t0) / ms);
       a.volume = Math.max(0, Math.min(1, from + (to - from) * k));
       if (k >= 1) {
@@ -37,12 +40,14 @@
   const tryPlay = (c) => {
     const p = c.a.play();
     if (p && p.catch) {
-      p.catch(() => {
+      p.catch// Pengatur BGM (Background Music) VN: loop mulus + crossfade antar track
+(() => {
         pending = c;
       });
     }
   };
 
+  // API BGM global: init manifest, atur volume dari config, play & stop track
   const BGM = {
     init(aset) {
       files = (aset && aset.bgm) || {};
@@ -79,6 +84,7 @@
     },
   };
 
+  // Autoplay unlock: putar BGM tertunda begitu player klik atau pencet tombol pertama
   const unlock = () => {
     if (pending && pending === cur) {
       const c = pending;

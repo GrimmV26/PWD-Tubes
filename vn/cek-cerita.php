@@ -1,4 +1,5 @@
 <?php
+// Tool writer/dev buat ngecek kesehatan naskah story.json (cek dead-end, typo scene ID, & aset hilang)
 
 require_once __DIR__ . '/../includes/bootstrap.php';
 $user = require_login();

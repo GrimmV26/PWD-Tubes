@@ -1,3 +1,4 @@
+// Pengisi key visual sisi kanan Title Screen (BGM menu + CG atau duo tachie heroine)
 (() => {
   'use strict';
 

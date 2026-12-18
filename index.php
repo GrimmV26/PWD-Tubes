@@ -1,8 +1,10 @@
 <?php
+// Title screen / Beranda utama VN (Continue, New Game, Config, plus key visual heroine)
 require_once __DIR__ . '/includes/bootstrap.php';
 $user = require_login();
 $uid  = (int)$user['id'];
 
+// Handler cepat buat ganti nama MC (Main Character) dari topbar
 if (is_post() && post('aksi') === 'ganti_nama') {
     csrf_verify();
     $nama = post('nama');
@@ -19,6 +21,7 @@ if (is_post() && post('aksi') === 'ganti_nama') {
     redirect($target);
 }
 
+// Ambil save slot terbaru buat tombol "Lanjutkan" & cek apakah afeksi masih 0
 $terakhir   = one('SELECT * FROM savedata WHERE user_id = ? ORDER BY updated_at DESC, id DESC LIMIT 1', [$uid]);
 $afeksi     = afeksi_map($uid);
 $chars      = story_karakter();

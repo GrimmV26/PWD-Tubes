@@ -1,5 +1,7 @@
 <?php
+// Sistem autentikasi player: login, register, proteksi rute, dan rate-limit
 
+// Ambil data player yang lagi login (di-cache per request biar nggak query terus)
 function current_user(): ?array
 {
     static $cache = false;
@@ -16,6 +18,7 @@ function current_user(): ?array
     return $cache = $u;
 }
 
+// Paksa user login dulu sebelum buka stage, savedata, atau afeksi
 function require_login(): array
 {
     $u = current_user();
@@ -25,6 +28,7 @@ function require_login(): array
     return $u;
 }
 
+// Simpan sesi login & regenerate session ID biar aman dari session fixation
 function login_user(int $id): void
 {
     session_regenerate_id(true);
@@ -32,6 +36,7 @@ function login_user(int $id): void
     unset($_SESSION['gagal'], $_SESSION['gagal_sampai']);
 }
 
+// Bersihin session dan cookie waktu player logout
 function logout_user(): void
 {
     $_SESSION = [];
@@ -42,6 +47,7 @@ function logout_user(): void
     session_destroy();
 }
 
+// Verifikasi login + cooldown 30 detik kalau salah password 5 kali berturut-turut
 function login_attempt(string $username, string $password): array
 {
     if (($_SESSION['gagal'] ?? 0) >= 5 && time() < ($_SESSION['gagal_sampai'] ?? 0)) {
@@ -60,6 +66,7 @@ function login_attempt(string $username, string $password): array
     return [null, 'Username atau password salah.'];
 }
 
+// Validasi daftar akun baru + seed afeksi & config bawaan buat player baru
 function register_user(string $username, string $nama, string $password, string $password2): array
 {
     $err = [];
